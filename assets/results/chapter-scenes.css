@@ -103,15 +103,15 @@
 .scene-chapter.section-practice .preview-status { color: var(--scene-muted); }
 .scene-chapter.section-practice .practice-form :is(input,button):focus-visible { outline-color: var(--scene-accent); }
 
-/* Existing homepage and Magnet artwork carries the quieter diagram and reading chapters. */
+/* The calmer chapters keep a clear area for reading beside the photographic subject. */
 .scene-chapter.section-contents {
   background: linear-gradient(90deg, rgb(255 243 225 / 36%), rgb(255 244 231 / 26%) 58%, transparent 84%),
-    url("../bridge-backgrounds/silk.webp") 50% 72% / cover #e1c6b6;
+    url("media/contents-book.webp") 60% 50% / cover #e1c6b6;
 }
 .scene-chapter.section-scores {
   --muted-ink: #f0ded6;
   background: linear-gradient(90deg, rgb(34 15 32 / 58%), rgb(37 15 33 / 34%) 68%, rgb(39 17 36 / 14%)),
-    url("../bridge-backgrounds/current.webp") center / 100% 100% #2d142b;
+    url("media/scores-ripple.webp") right center / cover #2d142b;
 }
 .scene-chapter.section-superpower {
   background: linear-gradient(90deg, rgb(255 246 234 / 46%), rgb(255 245 234 / 37%) 52%, transparent 82%),
@@ -119,15 +119,17 @@
 }
 .scene-chapter.section-others {
   background: linear-gradient(90deg, rgb(255 246 231 / 55%), rgb(255 246 231 / 46%) 56%, rgb(255 246 231 / 10%)),
-    url("../magnet-water/04-life-now.webp") center / cover #f4e2c9;
+    url("media/traits-riverbank.webp") right center / cover #f4e2c9;
 }
 .scene-chapter.section-news {
-  background: linear-gradient(95deg, rgb(255 239 224 / 54%), rgb(255 239 226 / 45%) 60%, transparent),
-    url("../bridge-backgrounds/unfold.webp") 65% 47% / cover #f1d2c0;
+  background: linear-gradient(95deg, rgb(255 239 224 / 80%), rgb(255 239 226 / 88%) 54%, rgb(255 239 226 / 16%) 81%),
+    url("media/rehearsal-chairs.webp") right 64% / cover #f1d2c0;
 }
+.scene-chapter.section-news .section-inner { display: block; max-width:1168px; }
+.scene-chapter.section-news .section-body { max-width: 38rem; }
 .scene-chapter.section-offers {
   background: linear-gradient(90deg, rgb(255 241 225 / 43%), rgb(255 243 229 / 42%) 58%, rgb(255 244 233 / 6%)),
-    url("../magnet-water/06-path-forward.webp") center / cover #f4e5d4;
+    url("media/offers-coast.webp") right 58% / cover #f4e5d4;
 }
 .deeper-reading > summary {
   background: linear-gradient(90deg, rgb(255 245 232 / 48%), rgb(254 246 235 / 36%) 60%, transparent),
@@ -155,9 +157,15 @@
   .scene-chapter.section-invitation:has(> .chapter-backdrop) { --scene-mobile-focus: 50% 35%; }
   .scene-chapter.section-shadow > .chapter-backdrop img { transform: scale(1.48); transform-origin: 56% 100%; }
   .scene-chapter.section-practice > .chapter-backdrop img { transform: scale(1.47); transform-origin: 79% 100%; }
-  .scene-chapter.section-invitation > .chapter-backdrop img { transform: scale(1.24); transform-origin: 50% 100%; }
+  .scene-chapter.section-invitation > .chapter-backdrop img { object-position: 50% 42%; }
   .scene-chapter.section-introduction:has(> .chapter-backdrop) { --mobile-photo-room: clamp(13rem, 55vw, 20rem); --scene-mobile-focus: 50% 6%; }
-  .scene-chapter.section-scores { background-size: cover, 160% 100%; }
+  .scene-chapter.section-scores { background-position: center, 75% center; }
   .scene-chapter.section-superpower { background-size: cover, auto 100%; background-position: center, 71% 50%; }
   .scene-chapter.section-contents { background-position: center, 62% 64%; }
+  .scene-chapter.section-others {
+    background-image: linear-gradient(90deg,rgb(255 246 231 / 89%),rgb(255 246 231 / 74%) 64%,rgb(255 246 231 / 37%)),url("media/traits-riverbank.webp");
+  }
+  .scene-chapter.section-news {
+    background-image: linear-gradient(90deg,rgb(251 237 220 / 94%),rgb(251 237 220 / 82%) 70%,rgb(251 237 220 / 65%)),url("media/rehearsal-chairs.webp");
+  }
 }

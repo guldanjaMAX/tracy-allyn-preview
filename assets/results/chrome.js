@@ -1,3 +1,5 @@
+import { reportPicture } from './report-picture.js';
+
 const home = 'index.html';
 const speaking = 'mailto:tracy@tracy-allyn.com?subject=Speaking%20inquiry';
 const sessions = 'https://tracy-allyn.com/sessions';
@@ -45,10 +47,11 @@ export function renderHeader(siteRoot = '') {
   </dialog>`;
 }
 
-export function renderHero(type, opening, quizName) {
+export function renderHero(type, opening, quizName, siteRoot = '') {
   const sectionLabel = quizName ? ` aria-label="${escapeHtml(quizName)}"` : '';
   const [powerIntro, ...trait] = type.superpowerLabel.split(':');
-  return `<section class="result-reveal"${sectionLabel}>
+  const portrait = reportPicture(type.heroPortrait, siteRoot, 'reveal-portrait', true);
+  return `<section class="result-reveal"${sectionLabel}>${portrait}
     <div class="result-reveal-copy">
       <div class="result-identity">
         <p class="result-report-credit">Sample result · Draft for <a href="https://tracy-allyn.com/about">Tracy Allyn</a></p>
