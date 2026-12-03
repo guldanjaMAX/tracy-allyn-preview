@@ -1,0 +1,163 @@
+/* The image stays in view through expanded chapters; the reading measure follows the subject. */
+.scene-chapter:has(> .chapter-backdrop):not(.section-reading) {
+  --scene-ink: #fffaf4;
+  --scene-muted: #f3dfd0;
+  --scene-accent: #ffdbb7;
+  --rule: rgb(255 241 224 / 40%);
+  --muted-ink: var(--scene-muted);
+  --scene-shade: linear-gradient(90deg, rgb(25 13 23 / 88%) 0%, rgb(30 15 26 / 84%) 39%, rgb(30 15 26 / 75%) 52%, rgb(30 15 26 / 18%) 74%, transparent);
+  --text-side: 0;
+  --text-edge: auto;
+  --scene-width: 51%;
+  --scene-base: #2e1b2b;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  padding: var(--chapter-space) var(--page-edge);
+  color: var(--scene-ink);
+  background: var(--scene-base);
+}
+.scene-chapter:not(.section-reading) > .chapter-backdrop {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  pointer-events: none;
+}
+.scene-chapter:not(.section-reading) > .chapter-backdrop img {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: var(--scene-focus, 50% 50%);
+}
+.scene-chapter:has(> .chapter-backdrop):not(.section-reading)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--scene-shade);
+  pointer-events: none;
+}
+.scene-chapter:has(> .chapter-backdrop):not(.section-reading) > .section-inner {
+  display: block;
+  width: min(100%, 1168px);
+  max-width: none;
+  margin-inline: auto;
+}
+.scene-chapter:has(> .chapter-backdrop):not(.section-reading) > .section-inner > :is(.section-heading,.section-body) {
+  width: var(--scene-width);
+  max-width: 39rem;
+  margin-inline: var(--text-side) var(--text-edge);
+}
+.scene-chapter:has(> .chapter-backdrop):not(.section-reading) :is(.chapter-subhead,.availability-note) { color: var(--scene-muted); }
+.scene-chapter:has(> .chapter-backdrop):not(.section-reading) :is(.chapter-copy,.section-body,.block-body) { color: inherit; }
+.scene-chapter:has(> .chapter-backdrop):not(.section-reading) :is(.scene-skip,.source-link) { color: inherit; }
+
+.scene-chapter:is(.section-introduction,.section-potential,.section-invitation):has(> .chapter-backdrop) {
+  --text-side: auto;
+  --text-edge: 0;
+  --scene-width: 47%;
+  --scene-shade: linear-gradient(90deg, transparent 12%, rgb(22 14 21 / 7%) 32%, rgb(22 14 21 / 58%) 46%, rgb(24 13 23 / 83%) 56%, rgb(27 14 25 / 88%) 84%, rgb(27 14 25 / 81%));
+}
+.scene-chapter.section-introduction { --scene-focus: 39% 35%; min-height: clamp(32rem, 41vw, 43rem); }
+.scene-chapter.section-invitation { --scene-focus: 42% 37%; min-height: clamp(31rem, 41vw, 44rem); }
+.scene-chapter.section-potential { --scene-focus: 40% 74%; min-height: clamp(30rem, 43vw, 45rem); }
+.scene-chapter.section-potential:has(> .chapter-backdrop) {
+  --scene-shade: linear-gradient(90deg, rgb(15 23 17 / 4%) 13%, rgb(15 23 17 / 9%) 33%, rgb(19 25 20 / 56%) 47%, rgb(20 27 23 / 87%) 57%, rgb(21 25 23 / 90%) 84%, rgb(20 22 22 / 82%));
+  --scene-base: #20281f;
+  --diagram-grid: #dbcfb9; --diagram-line: #f3ddc5; --diagram-fill: #edb387; --diagram-dot: #fff9ed; --diagram-caption: #f4dcc1;
+}
+.scene-chapter.section-potential .settled {
+  margin-inline: 0;
+  max-width: 27ch;
+  text-align: start;
+  color: var(--scene-accent);
+  font-size: clamp(1.6rem, 2.55vw, 2.65rem);
+}
+.scene-chapter.section-potential :is(.life-examples,.best-traits) .prose > strong:first-child { color: var(--scene-accent); }
+.scene-chapter.section-potential .potential-layout { display: flex; flex-direction: column; gap: 1.6rem; }
+.scene-chapter.section-potential .life-examples .block-body { display: grid; grid-template-columns: 1fr; gap: 1.1rem; }
+
+.scene-chapter.section-shadow { --scene-focus: 65% 48%; }
+.scene-chapter.section-energy { --scene-focus: 65% 42%; }
+.scene-chapter.section-energy:has(> .chapter-backdrop) {
+  --scene-shade: linear-gradient(90deg, rgb(17 26 24 / 89%) 0%, rgb(17 24 24 / 83%) 42%, rgb(19 26 25 / 74%) 53%, rgb(16 24 24 / 15%) 75%, transparent);
+}
+.scene-chapter.section-practice { --scene-focus: 70% 54%; }
+.scene-chapter.section-practice:has(> .chapter-backdrop) {
+  --scene-shade: linear-gradient(90deg, rgb(253 241 221 / 90%) 0%, rgb(253 242 223 / 88%) 40%, rgb(253 242 225 / 81%) 53%, rgb(253 242 223 / 15%) 73%, transparent);
+  --scene-ink: #32182a; --scene-muted: #54313b; --scene-accent: #6c263b;
+  --scene-base: #f2debc; --rule: rgb(64 35 45 / 38%); --report-kiss: #70253a;
+}
+.scene-chapter.section-practice .practice-panel { width: 100%; padding: 1.6rem 0 0; border-top: 1px solid var(--rule); color: inherit; background: transparent; }
+.scene-chapter.section-practice .practice-form { display: flex; flex-direction: column; gap: .75rem; color: inherit; }
+.scene-chapter.section-practice .practice-form .block-heading { color: inherit; align-self: start; }
+.scene-chapter.section-practice .preview-status { color: var(--scene-muted); }
+.scene-chapter.section-practice .practice-form :is(input,button):focus-visible { outline-color: var(--scene-accent); }
+
+/* Existing homepage and Magnet artwork carries the quieter diagram and reading chapters. */
+.scene-chapter.section-contents {
+  background: linear-gradient(90deg, rgb(255 243 225 / 36%), rgb(255 244 231 / 26%) 58%, transparent 84%),
+    url("../bridge-backgrounds/silk.webp") 50% 72% / cover #e1c6b6;
+}
+.scene-chapter.section-scores {
+  --muted-ink: #f0ded6;
+  background: linear-gradient(90deg, rgb(34 15 32 / 58%), rgb(37 15 33 / 34%) 68%, rgb(39 17 36 / 14%)),
+    url("../bridge-backgrounds/current.webp") center / 100% 100% #2d142b;
+}
+.scene-chapter.section-superpower {
+  background: linear-gradient(90deg, rgb(255 246 234 / 46%), rgb(255 245 234 / 37%) 52%, transparent 82%),
+    url("../homepage-directions/media/sunlight.webp") 74% 40% / cover #f3e6db;
+}
+.scene-chapter.section-others {
+  background: linear-gradient(90deg, rgb(255 246 231 / 55%), rgb(255 246 231 / 46%) 56%, rgb(255 246 231 / 10%)),
+    url("../magnet-water/04-life-now.webp") center / cover #f4e2c9;
+}
+.scene-chapter.section-news {
+  background: linear-gradient(95deg, rgb(255 239 224 / 54%), rgb(255 239 226 / 45%) 60%, transparent),
+    url("../bridge-backgrounds/unfold.webp") 65% 47% / cover #f1d2c0;
+}
+.scene-chapter.section-offers {
+  background: linear-gradient(90deg, rgb(255 241 225 / 43%), rgb(255 243 229 / 42%) 58%, rgb(255 244 233 / 6%)),
+    url("../magnet-water/06-path-forward.webp") center / cover #f4e5d4;
+}
+.deeper-reading > summary {
+  background: linear-gradient(90deg, rgb(255 245 232 / 48%), rgb(254 246 235 / 36%) 60%, transparent),
+    url("../homepage-directions/media/sunlight.webp") 80% 42% / cover #f2e5d7;
+}
+@media (max-width: 779px) {
+  .scene-chapter:has(> .chapter-backdrop):not(.section-reading) {
+    --scene-width: 100%;
+    --text-side: auto;
+    --text-edge: auto;
+    --scene-mobile-color: 29 17 27;
+    --scene-mobile-focus: 50% 28%;
+    --mobile-photo-room: clamp(10rem, 48vw, 18rem);
+    --scene-shade: linear-gradient(180deg, rgb(var(--scene-mobile-color) / 7%) 0, rgb(var(--scene-mobile-color) / 14%) calc(var(--mobile-photo-room) * .40), rgb(var(--scene-mobile-color) / 77%) var(--mobile-photo-room), rgb(var(--scene-mobile-color) / 87%) calc(var(--mobile-photo-room) + 9rem), rgb(var(--scene-mobile-color) / 82%));
+    min-height: 0;
+    padding-top: var(--mobile-photo-room);
+  }
+  .scene-chapter:not(.section-reading) > .chapter-backdrop img {
+    object-position: var(--scene-mobile-focus);
+  }
+  .scene-chapter:has(> .chapter-backdrop):not(.section-reading) > .section-inner { width: min(100%, 38rem); }
+  .scene-chapter.section-potential:has(> .chapter-backdrop) { --mobile-photo-room: clamp(14.5rem, 65vw, 22rem); --scene-mobile-color: 18 27 21; --scene-mobile-focus: 50% 22%; }
+  .scene-chapter.section-energy:has(> .chapter-backdrop) { --scene-mobile-color: 15 28 24; }
+  .scene-chapter.section-practice:has(> .chapter-backdrop) { --scene-mobile-color: 255 244 227; --scene-mobile-focus: 74% 41%; }
+  .scene-chapter.section-invitation:has(> .chapter-backdrop) { --scene-mobile-focus: 50% 35%; }
+  .scene-chapter.section-shadow > .chapter-backdrop img { transform: scale(1.48); transform-origin: 56% 100%; }
+  .scene-chapter.section-practice > .chapter-backdrop img { transform: scale(1.47); transform-origin: 79% 100%; }
+  .scene-chapter.section-invitation > .chapter-backdrop img { transform: scale(1.24); transform-origin: 50% 100%; }
+  .scene-chapter.section-introduction:has(> .chapter-backdrop) { --mobile-photo-room: clamp(13rem, 55vw, 20rem); --scene-mobile-focus: 50% 6%; }
+  .scene-chapter.section-scores { background-size: cover, 160% 100%; }
+  .scene-chapter.section-superpower { background-size: cover, auto 100%; background-position: center, 71% 50%; }
+  .scene-chapter.section-contents { background-position: center, 62% 64%; }
+}

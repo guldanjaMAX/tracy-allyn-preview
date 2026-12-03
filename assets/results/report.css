@@ -534,3 +534,85 @@ details[open] > summary .disclosure-indicator::before { content: "−"; }
   padding: 1.45rem var(--page-edge);
   font: 600 clamp(1.22rem, 2.6vw, 1.9rem)/1.3 var(--reading);
 }
+
+/* The score and its info symbol are one native, keyboard-operable disclosure. */
+.section-scores .traits-layout > .score-figure { align-self: start; }
+.score-readout { grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); }
+.score-readout .trait-row { align-items: stretch; gap: .1rem; }
+.score-readout .trait-name { display: flex; align-items: center; flex: none; gap: .55rem; }
+.score-readout .trait-name .trait-icon { width: 1.42em; height: 1.42em; flex: none; color: #f1c9a8; }
+.trait-score-info > summary {
+  display: flex; align-items: center; gap: .65rem; width: fit-content;
+  min-width: 44px; min-height: 44px; padding-inline-end: .45rem;
+  list-style: none; cursor: pointer; border-radius: .2rem;
+}
+.result-main .trait-score-info > summary:focus-visible { outline-width: 2px; outline-offset: 1px; }
+.score-info-glyph {
+  display: inline-grid; place-content: center; flex: none; width: 1.35rem; height: 1.35rem;
+  border: 1px solid currentColor; border-radius: 50%; color: #f1c9a8;
+  font: 600 1rem/1 Georgia,serif; letter-spacing: 0;
+}
+.score-info-glyph::before { content: "i"; }
+.trait-score-info[open] .score-info-glyph, .trait-score-info > summary:hover .score-info-glyph {
+  background: #f1c9a8; color: #351831; border-color: #f1c9a8;
+}
+.trait-score-info[open] .score-info-glyph::before { content: "−"; }
+.score-info-label {
+  position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.score-info-copy {
+  padding: .5rem 0 .55rem; color: #fff8f2; font: 400 1.05rem/1.5 var(--reading);
+  letter-spacing: 0; text-wrap: pretty;
+}
+.score-info-copy p + p { margin-block-start: .7em; }
+.score-info-copy strong { color: #f3ceaf; }
+/* A single text edge and a short opening on every photographic chapter. */
+.scene-chapter .section-heading { margin: 0 0 .8rem; }
+.scene-chapter .chapter-subhead {
+  max-width: 43ch; margin-top: .9rem;
+  font: 600 clamp(1.2rem, 1.03rem + .65vw, 1.68rem)/1.35 var(--reading); text-wrap: pretty;
+}
+.scene-chapter .chapter-copy { max-width: 52ch; font: 400 clamp(1.09rem,1.05rem + .24vw,1.27rem)/1.5 var(--reading); }
+.scene-chapter .section-body > :is(.chapter-detail,.strength-stories,.trait-details,.chapter-index) { max-width: 38rem; }
+.chapter-detail { border-block-end: 1px solid var(--rule); }
+.scene-chapter .section-body > .chapter-detail + .chapter-detail { margin-top: 0; }
+.chapter-detail > summary, .scene-chapter .chapter-index > summary {
+  list-style: none; display: flex; gap: 1rem; justify-content: space-between; align-items: center;
+  min-height: 48px; padding-block: .65rem; cursor: pointer;
+  font: 650 clamp(1.02rem, 1.3vw, 1.15rem)/1.4 var(--reading);
+}
+.chapter-detail > summary::after { content: '+'; font: 400 1.45rem/1 var(--reading); }
+.chapter-detail[open] > summary::after { content: '−'; }
+.chapter-detail > .detail-body { font: 400 clamp(1.04rem,1.3vw,1.16rem)/1.55 var(--reading); padding-block: .5rem 1.3rem; }
+.detail-body > * + * { margin-top:.8rem; }
+.detail-body .score-figure { max-width:26rem; }
+.report-section .chapter-action { display:inline-flex; align-items:center; gap:.65rem; min-height:44px; font-weight:650; }
+.scene-chapter.section-superpower { padding-inline:var(--page-edge); }
+.scene-chapter.section-superpower > .section-inner { width:min(100%,1168px); }
+.scene-chapter.section-superpower > .section-inner > .section-heading,
+.scene-chapter.section-superpower .section-body > :not(.story-grid) { width: min(100%,38rem); margin-inline:0; }
+.scene-chapter.section-superpower .section-title { padding:0; }
+.strength-label { display:flex; align-items:center; gap:.65rem; margin-bottom:.6rem; color: var(--report-kiss); font: 650 1rem/1.25 var(--reading); }
+.strength-label .trait-icon { width:1.65rem; height:1.65rem; }
+.strength-stories .chapter-detail { scroll-margin-top:calc(var(--report-rail-height) + 12px); }
+.strength-stories .chapter-detail > .detail-body { padding:0 0 1rem; }
+.strength-stories .story-card { margin:0; width:100vw; margin-inline-start: calc(-1 * max(var(--page-edge), (100vw - 1168px) / 2)); }
+.section-scores .traits-layout { margin-block:1.6rem; }
+.section-scores .chapter-detail .block-heading { font-size:1.25rem; }
+.practice-anchor { position:absolute; top:0; left:0; }
+.section-practice .day-one .practice-stem { margin:.9rem 0; color:inherit; font-size:clamp(1.7rem, 3.4vw, 2.6rem); }
+.section-contents .chapter-subhead { font-size:1.12rem; }
+.scene-chapter.section-contents .section-title { max-width:unset; }
+.scene-chapter.section-offers .section-inner { display:block; }
+@media (max-width: 779px) {
+  .scene-chapter .section-title { font-size:clamp(2.1rem,8.5vw,3.3rem); }
+  .strength-stories .story-card { min-height:0; }
+}
+
+
+@media (max-width: 440px) {
+  .report-jump > div { justify-content: space-between; }
+  .report-jump > div > span { display: none; }
+  .report-jump a { white-space: nowrap; }
+}

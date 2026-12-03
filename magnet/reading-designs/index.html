@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#2e102b">
+  <title>Reading guide design review | The Magnet</title>
+  <link rel="icon" href="../../assets/favicon/fireball.ico">
+  <link rel="stylesheet" href="../../assets/identity-layouts/fonts.css">
+  <link rel="stylesheet" href="../../assets/results/base.css">
+  <link rel="stylesheet" href="../../assets/results/report.css">
+  <link rel="stylesheet" href="../../assets/results/reading-guide.css">
+  <style>
+    :root { --review-edge: max(6vw, calc((100vw - 1168px) / 2)); }
+    body { margin: 0; }
+    .review-opening, .review-bottom { background: #2e102b; color: #f8f1eb; padding-inline: var(--review-edge); }
+    .review-opening { padding-block: clamp(2.1rem, 6vw, 5rem) clamp(2.2rem, 4.4vw, 4rem); }
+    .review-opening h1 { margin: .8rem 0 .55rem; max-width: 16ch; font: 500 clamp(2.8rem, 6.5vw, 5.5rem)/1.02 Quicksand, sans-serif; letter-spacing: -.055em; }
+    .review-opening p { max-width: 53ch; margin: .6rem 0 0; font: 400 clamp(1.06rem, 1.5vw, 1.22rem)/1.5 Figtree, sans-serif; }
+    .review-opening a, .review-bottom a { color: #f4dfca; text-underline-offset: .22em; }
+    .review-nav { position: sticky; z-index: 4; top: 0; display: flex; gap: clamp(.85rem, 3vw, 2.3rem); padding-inline: var(--review-edge); color: #fffaf5; background: #3d2035; border-block: 1px solid #806879; }
+    .review-nav a { display: inline-flex; align-items: center; min-height: 48px; color: inherit; font: 650 1rem/1.25 Figtree, sans-serif; text-decoration-color: #bb9eab; text-underline-offset: .26em; }
+    .review-nav a:hover { text-decoration-thickness: 2px; }
+    .review-nav a:focus-visible, .review-opening a:focus-visible, .review-bottom a:focus-visible { outline: 3px solid #f6d4aa; outline-offset: 2px; }
+    .design-option > :first-child { scroll-margin-top: 52px; }
+    .design-notes { padding: clamp(1.9rem, 4.4vw, 3.6rem) var(--review-edge); display: grid; grid-template-columns: minmax(12rem, .6fr) minmax(0, 1.4fr); gap: clamp(1rem, 5vw, 4rem); align-items: start; background: #f5ede5; color: #3e2236; border-bottom: 1px solid #c9b5ba; }
+    .design-verdict h2 { margin: 0; font: 550 clamp(1.7rem, 3.5vw, 2.6rem)/1.13 Quicksand, sans-serif; letter-spacing: -.04em; }
+    .design-verdict p { margin: .25rem 0 0; color: #71412f; font: 650 1.03rem/1.5 Figtree, sans-serif; }
+    .fit-scale { display: block; width: 7rem; height: .38rem; margin-top: .45rem; appearance: none; background: transparent; border: 0; }
+    .fit-scale::-webkit-meter-bar { height: 100%; border: 0; border-radius: 0; background: #d9cbbd; }
+    .fit-scale::-webkit-meter-optimum-value { background: #466657; }
+    .fit-scale::-moz-meter-bar { background: #466657; }
+    .design-reasoning p { margin: 0; max-width: 62ch; font: 400 clamp(1.06rem, 1.6vw, 1.2rem)/1.5 Figtree, sans-serif; }
+    .design-reasoning p + p { margin-top: .62rem; color: #654757; }
+    .review-bottom { padding-block: 1.4rem; }
+    @media (max-width: 620px) {
+      .design-notes { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+      .review-nav { gap: 1.15rem; }
+    }
+    @media (max-height: 450px) { .review-nav { position: static; } .design-option > :first-child { scroll-margin-top: 0; } }
+  </style>
+</head>
+<body data-element="steel">
+  <a class="result-skip" href="#main-content">Skip to the design options</a>
+  <header class="review-opening">
+    <a href="../#reading">View Facets in The Magnet report</a>
+    <h1>Reading guide design review</h1>
+    <p>A reader has just learned they’re a Magnet. Before they see a low score, help them understand what the four traits describe. Compare the three sections below.</p>
+  </header>
+  <nav class="review-nav" aria-label="Compare the reading guide designs"><a href="#facets">Facets</a><a href="#table">At the Table</a><a href="#field">Field Guide</a></nav>
+  <main id="main-content" class="result-main" tabindex="-1">
+  <article class="design-option" aria-label="Facets design">
+    <section id="facets" class="report-section section-reading reading-guide guide-facets" data-section="reading" aria-labelledby="facets-title">
+    <div class="guide-inner"><header class="guide-heading"><h2 id="facets-title">How to read your quiz results</h2>
+      <p class="chapter-subhead">Your result has two parts.</p></header>
+      <div class="guide-parts">
+        <div class="guide-scores"><h3>Four scores</h3><p>One for each trait that great leaders and great lovers share.</p><ul class="guide-traits" aria-label="Four traits"><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg><span>Presence</span></li><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 24c1-3 5-5 12-5s11 2 12 5c0 2-3 3-12 3S4 26 4 24Zm4-9c1-3 5-5 9-5 5 0 8 2 8 5 0 2-4 3-9 3s-8-1-8-3Zm5-9c0-2 3-4 6-4s5 2 4 4c-1 2-3 3-6 3s-4-1-4-3Z"/></svg><span>Grounded steadiness</span></li><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11c5 0 7-6 12-6s8 6 14 6M3 18c5 0 7-6 12-6s8 6 14 6M3 25c5 0 7-6 12-6s8 6 14 6"/></svg><span>Attunement</span></li><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12"/><path d="m22 9-4 10-9 4 4-10Z"/><path d="m13 13 5 6"/></svg><span>Inner authority</span></li></ul></div>
+        <div class="guide-type"><h3>One type</h3><p>Your type comes from the shape of all four scores together, not from any single one.</p></div>
+      </div>
+      <div class="guide-foot"><details class="reading-details"><summary>What do high and low scores mean?</summary><p>A high score means that capacity is available to you most of the time, including under pressure. A lower score means it is stretched. It is there, and it goes offline when the stakes rise: on a date you care about, or in a meeting that matters.</p><p>Your scores describe patterns, not a fixed identity. They reflect how you have been showing up lately. Most of these patterns were learned because they worked, and what the body has learned, it can relearn.</p></details>
+      <p class="guide-note">This is a self-assessment, not a diagnosis. Read it for recognition. Keep what fits.</p></div>
+    </div>
+  </section>
+    <aside class="design-notes" aria-labelledby="facets-notes">
+      <div class="design-verdict">
+        <h2 id="facets-notes">Facets</h2>
+        <p>92% editorial fit</p>
+        <meter class="fit-scale" min="0" max="100" value="92" aria-label="Facets editorial fit">92%</meter>
+      </div>
+      <div class="design-reasoning">
+        <p>The light on a single faceted form gives the four traits a shared visual idea. The quieter side of the image leaves room to understand the distinction between the scores and the type.</p>
+        <p><strong>Tradeoff.</strong> The metaphor asks for a moment of interpretation. The words beside it need to carry the scoring explanation.</p>
+      </div>
+    </aside>
+  </article>
+  <article class="design-option" aria-label="At the Table design">
+    <section id="table" class="report-section section-reading reading-guide guide-table" data-section="reading" aria-labelledby="table-title">
+    <div class="guide-inner"><header class="guide-heading"><h2 id="table-title">How to read your quiz results</h2>
+      <p class="chapter-subhead">Your result has two parts.</p></header>
+      <div class="guide-parts">
+        <div class="guide-scores"><h3>Four scores</h3><p>One for each trait that great leaders and great lovers share.</p><ul class="guide-traits" aria-label="Four traits"><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg><span>Presence</span></li><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 24c1-3 5-5 12-5s11 2 12 5c0 2-3 3-12 3S4 26 4 24Zm4-9c1-3 5-5 9-5 5 0 8 2 8 5 0 2-4 3-9 3s-8-1-8-3Zm5-9c0-2 3-4 6-4s5 2 4 4c-1 2-3 3-6 3s-4-1-4-3Z"/></svg><span>Grounded steadiness</span></li><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11c5 0 7-6 12-6s8 6 14 6M3 18c5 0 7-6 12-6s8 6 14 6M3 25c5 0 7-6 12-6s8 6 14 6"/></svg><span>Attunement</span></li><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12"/><path d="m22 9-4 10-9 4 4-10Z"/><path d="m13 13 5 6"/></svg><span>Inner authority</span></li></ul></div>
+        <div class="guide-type"><h3>One type</h3><p>Your type comes from the shape of all four scores together, not from any single one.</p></div>
+      </div>
+      <div class="guide-foot"><details class="reading-details"><summary>What do high and low scores mean?</summary><p>A high score means that capacity is available to you most of the time, including under pressure. A lower score means it is stretched. It is there, and it goes offline when the stakes rise: on a date you care about, or in a meeting that matters.</p><p>Your scores describe patterns, not a fixed identity. They reflect how you have been showing up lately. Most of these patterns were learned because they worked, and what the body has learned, it can relearn.</p></details>
+      <p class="guide-note">This is a self-assessment, not a diagnosis. Read it for recognition. Keep what fits.</p></div>
+    </div>
+  </section>
+    <aside class="design-notes" aria-labelledby="table-notes">
+      <div class="design-verdict">
+        <h2 id="table-notes">At the Table</h2>
+        <p>85% editorial fit</p>
+        <meter class="fit-scale" min="0" max="100" value="85" aria-label="At the Table editorial fit">85%</meter>
+      </div>
+      <div class="design-reasoning">
+        <p>Hands reaching across a table put the reader back in a relationship. The invitation to notice a real interaction connects naturally to the restaurant example beside the scores.</p>
+        <p><strong>Tradeoff.</strong> The image speaks most directly to the relationship side of a report that also describes life at work.</p>
+      </div>
+    </aside>
+  </article>
+  <article class="design-option" aria-label="Field Guide design">
+    <section id="field" class="report-section section-reading reading-guide guide-field" data-section="reading" aria-labelledby="field-title">
+    <div class="guide-inner"><header class="guide-heading"><h2 id="field-title">How to read your quiz results</h2>
+      <p class="chapter-subhead">Your result has two parts.</p></header>
+      <div class="guide-parts">
+        <div class="guide-scores"><h3>Four scores</h3><p>One for each trait that great leaders and great lovers share.</p><ul class="guide-traits" aria-label="Four traits"><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg><span>Presence</span></li><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 24c1-3 5-5 12-5s11 2 12 5c0 2-3 3-12 3S4 26 4 24Zm4-9c1-3 5-5 9-5 5 0 8 2 8 5 0 2-4 3-9 3s-8-1-8-3Zm5-9c0-2 3-4 6-4s5 2 4 4c-1 2-3 3-6 3s-4-1-4-3Z"/></svg><span>Grounded steadiness</span></li><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11c5 0 7-6 12-6s8 6 14 6M3 18c5 0 7-6 12-6s8 6 14 6M3 25c5 0 7-6 12-6s8 6 14 6"/></svg><span>Attunement</span></li><li><svg class="trait-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12"/><path d="m22 9-4 10-9 4 4-10Z"/><path d="m13 13 5 6"/></svg><span>Inner authority</span></li></ul></div>
+        <div class="guide-type"><h3>One type</h3><p>Your type comes from the shape of all four scores together, not from any single one.</p></div>
+      </div>
+      <div class="guide-foot"><details class="reading-details"><summary>What do high and low scores mean?</summary><p>A high score means that capacity is available to you most of the time, including under pressure. A lower score means it is stretched. It is there, and it goes offline when the stakes rise: on a date you care about, or in a meeting that matters.</p><p>Your scores describe patterns, not a fixed identity. They reflect how you have been showing up lately. Most of these patterns were learned because they worked, and what the body has learned, it can relearn.</p></details>
+      <p class="guide-note">This is a self-assessment, not a diagnosis. Read it for recognition. Keep what fits.</p></div>
+    </div>
+  </section>
+    <aside class="design-notes" aria-labelledby="field-notes">
+      <div class="design-verdict">
+        <h2 id="field-notes">Field Guide</h2>
+        <p>88% editorial fit</p>
+        <meter class="fit-scale" min="0" max="100" value="88" aria-label="Field Guide editorial fit">88%</meter>
+      </div>
+      <div class="design-reasoning">
+        <p>An editorial reading guide gives each piece of the explanation a clear place. It suits the reader who wants to understand the method and get to the scores.</p>
+        <p><strong>Tradeoff.</strong> The typographic treatment provides a quieter emotional transition into this part of the report.</p>
+      </div>
+    </aside>
+  </article></main>
+  <footer class="review-bottom"><p>The percentages are our editorial judgment of clarity, fit with Tracy’s visual style and the transition into the scores.</p><a href="../#reading">Return to the reading guide in the report</a></footer>
+</body>
+</html>

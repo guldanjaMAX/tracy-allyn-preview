@@ -127,8 +127,8 @@ html:has(.result-site-menu[open]) { overflow: hidden; }
   isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: calc(100vh - var(--report-rail-height));
-  min-height: calc(100svh - var(--report-rail-height));
+  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
   padding: clamp(5.4rem, 10svh, 7.25rem) clamp(1rem, 4vw, 3rem) clamp(1.25rem, 5svh, 3.5rem);
   text-align: center;
