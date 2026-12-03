@@ -1,0 +1,55 @@
+:root {
+  --plum: #2E102B;
+  --petal: #F4EFEE;
+  --hazelnut: #D4B79D;
+  --kiss: #702132;
+  --golden: #CB7E3A;
+  --flame: #BD532D;
+}
+body { margin: 0; background: var(--plum); color: var(--petal); font: 400 1rem/1.6 Figtree, Arial, sans-serif; }
+.result-skip {
+  position: fixed; top: .75rem; left: .75rem; z-index: 5; transform: translateY(-200%);
+  padding: .65rem 1rem; color: var(--plum); background: var(--petal);
+}
+.result-skip:focus { transform: none; }
+noscript { display: block; padding: 2rem; }
+noscript a { color: inherit; }
+
+.result-main { --report-rail-height: calc(3rem + 2px); }
+
+.report-jump {
+  position: sticky; top: 0; z-index: 3;
+  background: var(--plum); color: var(--petal);
+  border-block: 1px solid #846a7f;
+}
+.report-jump > div {
+  width: min(87.6%,1168px); margin-inline: auto;
+  display: flex; align-items: center; gap: clamp(.55rem,2.8vw,2.3rem);
+}
+.report-jump span { margin-right: auto; font: 650 clamp(.94rem,1.7vw,1.12rem)/1.2 Quicksand,sans-serif; }
+.report-jump a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding-inline: .25rem;
+  color: inherit; font: 600 clamp(.94rem,1.4vw,1rem)/1.25 Figtree,sans-serif;
+  text-decoration-color: #c8a99a; text-underline-offset: .24em;
+}
+.report-jump a:hover { text-decoration-thickness: 2px; }
+.report-jump .reading-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .report-jump .reading-progress {
+      display: block; position: absolute; inset: auto 0 -1px; height: 3px;
+      background: #f1c5a1; transform-origin: left;
+      animation: report-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes report-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}
+.result-main :is(.report-section, #day-one) { scroll-margin-top: calc(var(--report-rail-height) + 10px); }
+@media (max-width: 360px) {
+  .report-jump > div { width: calc(100% - 1.6rem); gap: .25rem; }
+}
+@media (max-height: 450px) {
+  .report-jump { position: static; }
+  .result-main :is(.report-section, #day-one) { scroll-margin-top: 0; }
+}
