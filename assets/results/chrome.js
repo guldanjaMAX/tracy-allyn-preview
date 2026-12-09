@@ -54,7 +54,7 @@ export function renderHero(type, quizName, siteRoot = '') {
   const [powerIntro, ...trait] = (type.superpowerLabel || '').split(':');
   const traitName = trait.join(':').trim() || traitDefinitions[type.superpower]?.name;
   const portrait = reportPicture(type.heroPortrait, siteRoot, 'reveal-portrait', true);
-  const chart = renderShape(type, siteRoot);
+  const chart = renderShape(type);
   const ids = new Set(type.sections.map(section => section.id));
   const firstChapter = resultJourney.find(id => ids.has(id));
   return `<section class="result-reveal${chart ? ' with-profile' : ''}"${sectionLabel}>${portrait}

@@ -341,39 +341,6 @@ p.result-reveal-lead {
   margin: 0;
   font-weight: 600;
 }
-.shape-ripples circle {
-  opacity: 0;
-  fill: none;
-  stroke: var(--diagram-fill);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  transform-origin: 0 0;
-}
-.shape-plot { position: relative; isolation: isolate; }
-.chart-motion-film {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: right center;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse at 56% 50%, black 38%, transparent 76%);
-}
-.shape-plot svg { position: relative; }
-.chart-motion-button {
-  align-self: center;
-  min-height: 32px;
-  padding: .2rem .65rem;
-  border: 0;
-  background: transparent;
-  color: #f6d6ba;
-  font: 500 .88rem/1.4 Figtree, Arial, sans-serif;
-  text-decoration: underline;
-  text-underline-offset: .22em;
-  cursor: pointer;
-}
 .with-profile .result-identity { text-align: center; }
 .with-profile .result-reveal-title { text-transform: uppercase; }
 .with-profile .result-reveal-eyebrow { margin: .55rem auto 0; }

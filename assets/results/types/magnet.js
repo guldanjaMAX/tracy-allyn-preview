@@ -7,7 +7,6 @@ export default {
   openings: magnetOpenings,
   scoreGuide,
   "slug": "magnet",
-  "chartMotion": "magnet-attunement-motion.mp4",
   "name": "The Magnet",
   "heroIntro": "One way to connect in love and at work",
   "superpowerLabel": "Your superpower: ATTUNEMENT",
