@@ -57,6 +57,7 @@
   max-width: 39rem;
   margin-inline: var(--text-side) var(--text-edge);
 }
+.scene-chapter:has(> .chapter-backdrop) .strength-label { color: var(--scene-accent); }
 .scene-chapter:has(> .chapter-backdrop):not(.section-reading) :is(.chapter-subhead,.availability-note) { color: var(--scene-muted); }
 .scene-chapter:has(> .chapter-backdrop):not(.section-reading) :is(.chapter-copy,.section-body,.block-body) { color: inherit; }
 .scene-chapter:has(> .chapter-backdrop):not(.section-reading) :is(.scene-skip,.source-link) { color: inherit; }
@@ -106,12 +107,12 @@
 /* The calmer chapters keep a clear area for reading beside the photographic subject. */
 .scene-chapter.section-contents {
   background: linear-gradient(90deg, rgb(255 243 225 / 36%), rgb(255 244 231 / 26%) 58%, transparent 84%),
-    url("media/contents-book.webp") 60% 50% / cover #e1c6b6;
+    var(--photo-index, url("../homepage-directions/media/sunlight.webp")) 60% 50% / cover #e1c6b6;
 }
 .scene-chapter.section-scores {
   --muted-ink: #f0ded6;
   background: linear-gradient(90deg, rgb(34 15 32 / 58%), rgb(37 15 33 / 34%) 68%, rgb(39 17 36 / 14%)),
-    url("media/scores-ripple.webp") right center / cover #2d142b;
+    var(--photo-scores, url("../homepage-directions/media/plum-atmosphere.webp")) right center / cover #2d142b;
 }
 .scene-chapter.section-superpower {
   background: linear-gradient(90deg, rgb(255 246 234 / 46%), rgb(255 245 234 / 37%) 52%, transparent 82%),
@@ -119,17 +120,18 @@
 }
 .scene-chapter.section-others {
   background: linear-gradient(90deg, rgb(255 246 231 / 55%), rgb(255 246 231 / 46%) 56%, rgb(255 246 231 / 10%)),
-    url("media/traits-riverbank.webp") right center / cover #f4e2c9;
+    var(--photo-traits, url("../homepage-directions/media/sunlight.webp")) right center / cover #f4e2c9;
 }
 .scene-chapter.section-news {
   background: linear-gradient(95deg, rgb(255 239 224 / 80%), rgb(255 239 226 / 88%) 54%, rgb(255 239 226 / 16%) 81%),
-    url("media/rehearsal-chairs.webp") right 64% / cover #f1d2c0;
+    var(--photo-followup, url("../homepage-directions/media/sunlight.webp")) right 64% / cover #f1d2c0;
 }
 .scene-chapter.section-news .section-inner { display: block; max-width:1168px; }
 .scene-chapter.section-news .section-body { max-width: 38rem; }
+.scene-chapter.section-news .section-body > .prose { font-style: normal; }
 .scene-chapter.section-offers {
   background: linear-gradient(90deg, rgb(255 241 225 / 43%), rgb(255 243 229 / 42%) 58%, rgb(255 244 233 / 6%)),
-    url("media/offers-coast.webp") right 58% / cover #f4e5d4;
+    var(--photo-offers, url("../homepage-directions/media/sunlight.webp")) right 58% / cover #f4e5d4;
 }
 .deeper-reading > summary {
   background: linear-gradient(90deg, rgb(255 245 232 / 48%), rgb(254 246 235 / 36%) 60%, transparent),
@@ -163,9 +165,9 @@
   .scene-chapter.section-superpower { background-size: cover, auto 100%; background-position: center, 71% 50%; }
   .scene-chapter.section-contents { background-position: center, 62% 64%; }
   .scene-chapter.section-others {
-    background-image: linear-gradient(90deg,rgb(255 246 231 / 89%),rgb(255 246 231 / 74%) 64%,rgb(255 246 231 / 37%)),url("media/traits-riverbank.webp");
+    background-image: linear-gradient(90deg,rgb(255 246 231 / 89%),rgb(255 246 231 / 74%) 64%,rgb(255 246 231 / 37%)),var(--photo-traits, url("../homepage-directions/media/sunlight.webp"));
   }
   .scene-chapter.section-news {
-    background-image: linear-gradient(90deg,rgb(251 237 220 / 94%),rgb(251 237 220 / 82%) 70%,rgb(251 237 220 / 65%)),url("media/rehearsal-chairs.webp");
+    background-image: linear-gradient(90deg,rgb(251 237 220 / 94%),rgb(251 237 220 / 82%) 70%,rgb(251 237 220 / 65%)),var(--photo-followup, url("../homepage-directions/media/sunlight.webp"));
   }
 }

@@ -1,4 +1,6 @@
 import { reportPicture } from './report-picture.js';
+import { renderShape } from './shape.js';
+import { resultJourney, sectionAnchor, traitDefinitions } from './shared.js';
 
 const home = 'index.html';
 const speaking = 'mailto:tracy@tracy-allyn.com?subject=Speaking%20inquiry';
@@ -47,34 +49,37 @@ export function renderHeader(siteRoot = '') {
   </dialog>`;
 }
 
-export function renderHero(type, opening, quizName, siteRoot = '') {
+export function renderHero(type, quizName, siteRoot = '') {
   const sectionLabel = quizName ? ` aria-label="${escapeHtml(quizName)}"` : '';
-  const [powerIntro, ...trait] = type.superpowerLabel.split(':');
+  const [powerIntro, ...trait] = (type.superpowerLabel || '').split(':');
+  const traitName = trait.join(':').trim() || traitDefinitions[type.superpower]?.name;
   const portrait = reportPicture(type.heroPortrait, siteRoot, 'reveal-portrait', true);
-  return `<section class="result-reveal"${sectionLabel}>${portrait}
+  const chart = renderShape(type, siteRoot);
+  const ids = new Set(type.sections.map(section => section.id));
+  const firstChapter = resultJourney.find(id => ids.has(id));
+  return `<section class="result-reveal${chart ? ' with-profile' : ''}"${sectionLabel}>${portrait}
     <div class="result-reveal-copy">
       <div class="result-identity">
-        <p class="result-report-credit">Sample result · Draft for <a href="https://tracy-allyn.com/about">Tracy Allyn</a></p>
-        <p class="result-reveal-eyebrow">${escapeHtml(type.heroIntro)}</p>
         <h1 class="result-reveal-title">${escapeHtml(type.name)}</h1>
-        <p class="result-reveal-power">${escapeHtml(powerIntro)}: <strong>${escapeHtml(trait.join(':').trim())}</strong></p>
+        ${type.heroIntro ? `<p class="result-reveal-eyebrow">${escapeHtml(type.heroIntro)}</p>` : ''}
       </div>
       <div class="result-meaning">
-        <p class="result-reveal-lead">${escapeHtml(type.promise)}</p>
-        <div class="result-actions">
-          <a class="result-explore" href="#superpower">Explore ${escapeHtml(trait.join(':').trim().toLowerCase())}</a>
-          <a class="result-score-link" href="#scores">See sample scores</a>
-        </div>
+        ${traitName ? `<p class="result-reveal-power">${escapeHtml(powerIntro || 'Your superpower')}: <strong>${escapeHtml(traitName)}</strong></p>` : ''}
+        ${type.recognitionExamples?.length
+          ? `<ul class="result-reveal-examples">${type.recognitionExamples.map(example => `<li>${escapeHtml(example)}</li>`).join('')}</ul>`
+          : type.promise ? `<p class="result-reveal-lead">${escapeHtml(type.promise)}</p>` : ''}
+        ${firstChapter ? `<div class="result-actions"><a class="result-explore" href="#${sectionAnchor(firstChapter)}">Read my profile</a></div>` : ''}
       </div>
+      ${chart}
     </div>
   </section>`;
 }
 
-export function renderFooter(hasReport, siteRoot = '') {
+export function renderFooter(hasPractice, siteRoot = '') {
   return `<footer id="result-footer" class="result-footer">
     ${signature(siteRoot)}
     <nav aria-label="More from Tracy">
-      ${hasReport ? '<a href="#day-one">Return to Day 1</a>' : ''}
+      ${hasPractice ? '<a href="#day-one">Return to Day 1</a>' : ''}
       <a href="${siteRoot}${home}">Home</a>
       <a href="${sessions}">Work with Tracy</a>
       <a href="${speaking}">Book Tracy to speak</a>

@@ -6,7 +6,6 @@ function revealTarget(hash) {
   for (let element = target; element; element = element.parentElement) {
     if (element.tagName === 'DETAILS') element.open = true;
   }
-  if (target.id === 'contents') target.querySelector('details').open = true;
 }
 
 // Upgrade the native disclosures only when the browser can display a modal dialog.
@@ -33,7 +32,7 @@ function bindScoreInfo() {
     button.addEventListener('click', () => {
       opener = button;
       title.replaceChildren(...Array.from(name.children, child => child.cloneNode(true)));
-      band.textContent = `Sample score · ${level}`;
+      band.textContent = `Trait level · ${level}`;
       description.replaceChildren(copy);
       dialog.showModal();
       dialog.querySelector('.score-modal-content').scrollTop = 0;
@@ -49,18 +48,52 @@ function bindScoreInfo() {
   dialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
 }
 
+function bindChartMotion() {
+  const figure = document.querySelector('.result-reveal .score-figure');
+  const button = figure?.querySelector('.chart-motion-button');
+  if (!button) return;
+  const rings = figure.querySelectorAll('.shape-ripples circle');
+  const film = figure.querySelector('.chart-motion-film');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function stop() {
+    for (const ring of rings) ring.getAnimations?.().forEach(animation => animation.cancel());
+    if (film) {
+      film.pause();
+      film.hidden = true;
+    }
+  }
+  function play() {
+    stop();
+    if (film) {
+      film.hidden = false;
+      if (!film.src) film.src = film.dataset.src;
+      else film.currentTime = 0;
+      film.play().catch(() => { if (film.paused) film.hidden = true; });
+    }
+    rings.forEach((ring, index) => ring.animate?.([
+      { transform: 'scale(.65)', opacity: 0 },
+      { transform: 'scale(1.45)', opacity: .9, offset: .22 },
+      { transform: 'scale(4)', opacity: 0 }
+    ], { duration: 1800, delay: index * 420, easing: 'ease-out' }));
+    button.textContent = 'Replay motion';
+  }
+
+  button.hidden = false;
+  button.addEventListener('click', play);
+  motion.addEventListener('change', () => { if (motion.matches) stop(); });
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    if (!motion.matches) play();
+  }, { threshold: .5 });
+  observer.observe(figure);
+}
+
 export function bindReportControls() {
   bindChrome();
   bindScoreInfo();
-  const form = document.getElementById('practice-form');
-  if (form) {
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      document.getElementById('practice-status').textContent = 'Preview only. Your email was not saved or sent.';
-    });
-    for (const control of form.querySelectorAll('input, button')) control.disabled = false;
-  }
-
+  bindChartMotion();
   // First reveal collapsed ancestors, then let ordinary links scroll to their target.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');

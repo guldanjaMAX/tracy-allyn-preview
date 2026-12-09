@@ -3,6 +3,12 @@
   --element-graphite: #363a3e;
   --avatar-detail: url("media/steel-detail.webp");
   --avatar-grain: url("media/grain.webp");
+  --photo-path: url("../magnet-water/06-path-forward.webp");
+  --photo-index: url("media/contents-book.webp");
+  --photo-scores: url("media/scores-ripple.webp");
+  --photo-traits: url("media/traits-riverbank.webp");
+  --photo-followup: url("media/rehearsal-chairs.webp");
+  --photo-offers: url("media/offers-coast.webp");
 }
 
 /* The home palette is the spine. Photography, reading width and light distinguish chapters. */
@@ -179,14 +185,14 @@ details[open] > summary .disclosure-indicator::before { content: "−"; }
 .section-contents .section-heading { margin: 0; }
 .section-contents .section-title { font-size: clamp(2.15rem,3.65vw,3.7rem); max-width: 16ch; }
 .contents-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.7rem; padding: 0; list-style: none; }
-.report-section .contents-list li { margin: 0; min-width: 0; border-bottom: 1px solid var(--rule); }
-.report-section .contents-list a {
+:is(.report-section,.report-index) .contents-list li { margin: 0; min-width: 0; border-bottom: 1px solid var(--rule); }
+:is(.report-section,.report-index) .contents-list a {
   display: flex; align-items: center; justify-content: space-between; gap: .55rem;
   min-height: 3.6rem; padding-block: .68rem; text-decoration: none;
   font: 600 clamp(1.04rem,1.3vw,1.22rem)/1.32 var(--reading);
 }
-.report-section .contents-list a::after { content: "↘"; color: var(--report-kiss); font-size: 1.15rem; }
-.report-section .contents-list a:hover { text-decoration: underline; }
+:is(.report-section,.report-index) .contents-list a::after { content: "↘"; color: var(--report-kiss); font-size: 1.15rem; }
+:is(.report-section,.report-index) .contents-list a:hover { text-decoration: underline; }
 .report-section .review-toggle { margin-top: .85rem; color: var(--muted-ink); font: 500 1rem/1.5 var(--reading); }
 .review-toggle summary { width: fit-content; min-height: 44px; display: flex; align-items: center; gap: .65rem; }
 .report-section .review-toggle > summary::after { width: 1.23rem; height: 1.23rem; font-size: .9rem; }
@@ -210,7 +216,7 @@ details[open] > summary .disclosure-indicator::before { content: "−"; }
   padding-inline-start: 1rem; border-inline-start: 3px solid var(--report-sand); color: var(--muted-ink);
 }
 
-/* The sample and potential diagrams are printed directly on their chapter surfaces. */
+/* Trait levels and the profile diagram share the same four labels. */
 .section-scores {
   --muted-ink: #ead9d3; --rule: rgb(244 239 238 / 42%);
   --diagram-line: #e7c6aa; --diagram-fill: #e7b790; --diagram-dot: #fff6ec;
@@ -254,7 +260,7 @@ details[open] > summary .disclosure-indicator::before { content: "−"; }
 .section-superpower {
   padding-inline: 0;
   background: linear-gradient(100deg,rgb(255 249 242 / 97%),rgb(255 248 239 / 94%) 62%,rgb(251 241 226 / 74%)),
-    url("../magnet-water/06-path-forward.webp") right bottom / cover #fff9f1;
+    var(--photo-path, url("../homepage-directions/media/sunlight.webp")) right bottom / cover #fff9f1;
 }
 .section-superpower .section-inner { width: 100%; }
 .section-superpower > .section-inner > .section-heading,
@@ -425,7 +431,7 @@ details[open] > summary .disclosure-indicator::before { content: "−"; }
 .section-invitation .masterclass-title { margin-top: 1.1rem; font: 600 clamp(1.65rem,2.35vw,2.32rem)/1.2 var(--reading); }
 .section-offers {
   background: linear-gradient(115deg,rgb(248 239 230 / 94%) 18%,rgb(248 238 228 / 91%) 62%,rgb(244 226 208 / 70%)),
-    url("../magnet-water/06-path-forward.webp") center / cover #fbf2e7;
+    var(--photo-path, url("../homepage-directions/media/sunlight.webp")) center / cover #fbf2e7;
 }
 .offers-grid { display: grid; }
 .report-section .offer-card {
@@ -495,8 +501,8 @@ details[open] > summary .disclosure-indicator::before { content: "−"; }
   .section-scores .score-figure { order: 2; }
 }
 @media (max-width: 580px) {
-  .report-section .contents-list { grid-template-columns: minmax(0,1fr); }
-  .report-section .contents-list a { min-height: 49px; font-size: 1.1rem; }
+  :is(.report-section,.report-index) .contents-list { grid-template-columns: minmax(0,1fr); }
+  :is(.report-section,.report-index) .contents-list a { min-height: 49px; font-size: 1.1rem; }
   .report-section .practice-form .email-row { flex-direction: column; }
   .practice-form input { flex: none; width: 100%; }
   .report-section .practice-form button { width: 100%; }
@@ -534,6 +540,16 @@ details[open] > summary .disclosure-indicator::before { content: "−"; }
   padding: 1.45rem var(--page-edge);
   font: 600 clamp(1.22rem, 2.6vw, 1.9rem)/1.3 var(--reading);
 }
+
+.report-index {
+  padding: 0 var(--page-edge) clamp(1.6rem, 3vw, 3rem);
+}
+.report-index .contents-list {
+  width: min(100%, 1168px);
+  margin: 0 auto;
+}
+.report-index a { color: inherit; }
+.section-scores .score-reading { margin-block: 1.5rem; }
 
 /* The level and its information icon share a single touch target. */
 .section-scores .traits-layout > .score-figure { align-self: start; }
