@@ -14,6 +14,7 @@ const profile = types[slug];
 const siteRoot = '../';
 const theme = ['element', 'shape'].filter(key => profile[key])
   .map(key => ` data-${key}="${profile[key].toLowerCase()}"`).join('');
+const letterAssetVersion = slug === 'magnet' ? '?v=letter-window-1' : '';
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -28,10 +29,10 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="${siteRoot}assets/results/base.css">
   <link rel="stylesheet" href="${siteRoot}assets/results/chrome.css">
   <link rel="stylesheet" href="${siteRoot}assets/results/report.css">
-  <link rel="stylesheet" href="${siteRoot}assets/results/chapter-scenes.css">
+  <link rel="stylesheet" href="${siteRoot}assets/results/chapter-scenes.css${letterAssetVersion}">
   <link rel="stylesheet" href="${siteRoot}assets/results/reading-guide.css">
   <noscript><style>.result-menu-trigger { display: none; }</style></noscript>
-  <script type="module" src="${siteRoot}assets/results/static-page.js"></script>
+  <script type="module" src="${siteRoot}assets/results/static-page.js${letterAssetVersion}"></script>
 </head>
 <body${theme}>
   <a class="result-skip" href="#main-content">Skip to your result</a>

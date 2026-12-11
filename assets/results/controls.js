@@ -60,47 +60,37 @@ function bindLetterFilm() {
   else still.addEventListener('error', restoreLetterStill, {once: true});
 
   const video = frame.querySelector('video');
-  const toggle = frame.closest('section').querySelector('.letter-film-toggle');
   if (!window.IntersectionObserver || !video.canPlayType('video/mp4')) return;
-  const mobile = window.matchMedia('(max-width: 779px)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let wantsPlay = !reduced.matches && !navigator.connection?.saveData;
+  const connection = navigator.connection;
   let visible = false;
   function sync() {
-    toggle.textContent = wantsPlay ? 'Pause video' : 'Play video';
-    if (!visible || document.hidden || !wantsPlay) {
+    if (reduced.matches || connection?.saveData) {
+      video.pause();
+      video.classList.remove('has-frame');
+      return;
+    }
+    if (!visible || document.hidden) {
       video.pause();
       return;
     }
-    const src = mobile.matches ? video.dataset.mobile : video.dataset.desktop;
-    if (video.getAttribute('src') !== src) {
-      video.classList.remove('is-playing');
-      video.src = src;
+    if (video.ended || video.error) return;
+    if (!video.hasAttribute('src')) {
+      const mobile = window.matchMedia('(max-width: 779px)').matches;
+      video.src = mobile ? video.dataset.mobile : video.dataset.desktop;
     }
-    video.play().catch(error => {
-      if (error.name !== 'NotAllowedError') return;
-      wantsPlay = false;
-      toggle.textContent = 'Play video';
-    });
+    video.play().catch(() => {}); // Browsers that block autoplay leave the poster visible.
   }
-  video.addEventListener('playing', () => video.classList.add('is-playing'));
-  video.addEventListener('error', () => {
-    wantsPlay = false;
-    video.classList.remove('is-playing');
-    toggle.hidden = true;
-  });
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => { wantsPlay = !wantsPlay; sync(); });
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) { wantsPlay = false; sync(); }
-  });
-  mobile.addEventListener('change', sync);
+  video.addEventListener('playing', () => video.classList.add('has-frame'));
+  video.addEventListener('error', () => video.classList.remove('has-frame'));
+  reduced.addEventListener('change', sync);
+  connection?.addEventListener?.('change', sync);
   document.addEventListener('visibilitychange', sync);
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();
   });
-  observer.observe(frame);
+  observer.observe(video);
 }
 
 export function bindReportControls() {

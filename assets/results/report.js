@@ -201,7 +201,7 @@ export function renderReport(profile, siteRoot = '') {
         <div class="letter-film-frame">
           <picture><source media="(max-width: 779px)" srcset="${base}-mobile.webp">
             <img src="${base}.webp" data-fallback="${fallback}" alt="" loading="lazy" decoding="async"></picture>
-          <video id="${id}-film" muted playsinline loop preload="none"
+          <video id="${id}-film" muted playsinline preload="none"
             data-desktop="${base}.mp4" data-mobile="${base}-mobile.mp4"></video>
         </div>
       </div>`;
@@ -211,7 +211,7 @@ export function renderReport(profile, siteRoot = '') {
         <header class="section-heading">${eyebrow ? `<div class="strength-label">${scene === 'superpower' ? traitIcon(profile.superpower) : ''}${eyebrow}</div>` : ''}
           <h2 class="section-title" id="${id}-title">${title}</h2></header>
         <div class="section-body">${renderBlocks(blocks)}${letterFilm ? `<img class="letter-signature" src="${siteRoot}assets/logos/tracy-allyn-selected-signature.png" width="1120" height="400" alt="Tracy Allyn" loading="lazy" decoding="async">` : ''}</div>
-      </div>${letterFilm ? `<button type="button" class="letter-film-toggle" aria-controls="${id}-film" hidden>Play video</button>` : ''}</section>`;
+      </div></section>`;
   }
   const sections = new Map(profile.sections.map(section => [section.id, section]));
   const path = profile.initialChapters

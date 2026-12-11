@@ -176,7 +176,7 @@
   object-position: var(--letter-focus, 38% 50%);
 }
 .letter-film-frame video { opacity: 0; }
-.letter-film-frame video.is-playing { opacity: 1; }
+.letter-film-frame video.has-frame { opacity: 1; }
 @media (min-width: 780px) {
   .letter-film-frame {
     transform: translateX(-8%);
@@ -189,23 +189,6 @@
   height: auto;
   margin: 1.35rem 0 0;
   filter: brightness(0) invert(1);
-}
-.letter-film-toggle:not([hidden]) {
-  position: absolute;
-  top: 1rem;
-  left: var(--page-edge);
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: .45rem .85rem;
-  border: 1px solid rgb(255 248 236 / 55%);
-  border-radius: 2rem;
-  background: rgb(28 17 24 / 82%);
-  color: #fff8ee;
-  font: 600 .9rem/1 var(--reading);
-  cursor: pointer;
-  scroll-margin-block-start: calc(var(--report-rail-height) + 1rem);
 }
 .letter-fold .letter-close {
   min-height: 44px;
@@ -275,9 +258,8 @@
     --scene-shade: linear-gradient(180deg, transparent 0, transparent calc(var(--letter-height) * .83), rgb(29 17 27 / 12%) calc(var(--letter-height) * .92), rgb(29 17 27 / 84%) var(--mobile-photo-room), rgb(29 17 27 / 91%) calc(var(--mobile-photo-room) + 7rem));
   }
   .letter-film-frame {
-    background: linear-gradient(rgb(29 17 27 / 45%), rgb(29 17 27 / 70%)), url("media/letter-writing-mobile.webp") right center / auto 170% #251821;
+    background: linear-gradient(rgb(29 17 27 / 45%), rgb(29 17 27 / 70%)), url("media/letter-at-the-window-mobile.webp") right center / auto 170% #251821;
   }
-  .letter-film-toggle:not([hidden]) { left: auto; right: var(--page-edge); }
   .scene-chapter.section-introduction > .letter-film-backdrop img,
   .letter-film-frame video {
     height: var(--letter-height);
