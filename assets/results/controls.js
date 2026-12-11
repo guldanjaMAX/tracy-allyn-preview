@@ -48,9 +48,65 @@ function bindScoreInfo() {
   dialog.addEventListener('close', () => opener?.focus({preventScroll: true}));
 }
 
+function bindLetterFilm() {
+  const frame = document.querySelector('.letter-film-frame');
+  if (!frame) return;
+  const still = frame.querySelector('img');
+  function restoreLetterStill() {
+    frame.querySelector('source').srcset = still.dataset.fallback + '-mobile.webp';
+    still.src = still.dataset.fallback + '.webp';
+  }
+  if (still.complete && !still.naturalWidth) restoreLetterStill();
+  else still.addEventListener('error', restoreLetterStill, {once: true});
+
+  const video = frame.querySelector('video');
+  const toggle = frame.closest('section').querySelector('.letter-film-toggle');
+  if (!window.IntersectionObserver || !video.canPlayType('video/mp4')) return;
+  const mobile = window.matchMedia('(max-width: 779px)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let wantsPlay = !reduced.matches && !navigator.connection?.saveData;
+  let visible = false;
+  function sync() {
+    toggle.textContent = wantsPlay ? 'Pause video' : 'Play video';
+    if (!visible || document.hidden || !wantsPlay) {
+      video.pause();
+      return;
+    }
+    const src = mobile.matches ? video.dataset.mobile : video.dataset.desktop;
+    if (video.getAttribute('src') !== src) {
+      video.classList.remove('is-playing');
+      video.src = src;
+    }
+    video.play().catch(error => {
+      if (error.name !== 'NotAllowedError') return;
+      wantsPlay = false;
+      toggle.textContent = 'Play video';
+    });
+  }
+  video.addEventListener('playing', () => video.classList.add('is-playing'));
+  video.addEventListener('error', () => {
+    wantsPlay = false;
+    video.classList.remove('is-playing');
+    toggle.hidden = true;
+  });
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => { wantsPlay = !wantsPlay; sync(); });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) { wantsPlay = false; sync(); }
+  });
+  mobile.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  });
+  observer.observe(frame);
+}
+
 export function bindReportControls() {
   bindChrome();
   bindScoreInfo();
+  bindLetterFilm();
   for (const button of document.querySelectorAll('.letter-close')) {
     const letter = button.closest('details');
     button.hidden = false;
