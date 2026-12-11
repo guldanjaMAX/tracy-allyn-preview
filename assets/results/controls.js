@@ -52,8 +52,9 @@ function bindLetterFilm() {
   const frame = document.querySelector('.letter-film-frame');
   if (!frame) return;
   const still = frame.querySelector('img');
+  const mobileStill = frame.querySelector('source');
   function restoreLetterStill() {
-    frame.querySelector('source').srcset = still.dataset.fallback + '-mobile.webp';
+    mobileStill.srcset = still.dataset.fallback + '-mobile.webp';
     still.src = still.dataset.fallback + '.webp';
   }
   if (still.complete && !still.naturalWidth) restoreLetterStill();
@@ -65,6 +66,7 @@ function bindLetterFilm() {
   const connection = navigator.connection;
   let visible = false;
   function sync() {
+    if (frame.dataset.completed) return;
     if (reduced.matches || connection?.saveData) {
       video.pause();
       video.classList.remove('has-frame');
@@ -82,6 +84,18 @@ function bindLetterFilm() {
     video.play().catch(() => {}); // Browsers that block autoplay leave the poster visible.
   }
   video.addEventListener('playing', () => video.classList.add('has-frame'));
+  // Safari may discard the decoded video when it leaves the viewport.
+  video.addEventListener('ended', () => {
+    frame.dataset.completed = 'true';
+    observer.disconnect();
+    still.removeEventListener('error', restoreLetterStill);
+    still.addEventListener('load', () => {
+      video.classList.remove('has-frame');
+      video.hidden = true;
+    }, {once: true});
+    mobileStill.srcset = mobileStill.dataset.final;
+    still.src = still.dataset.final;
+  }, {once: true});
   video.addEventListener('error', () => video.classList.remove('has-frame'));
   reduced.addEventListener('change', sync);
   connection?.addEventListener?.('change', sync);

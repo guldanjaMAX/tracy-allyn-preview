@@ -199,8 +199,8 @@ export function renderReport(profile, siteRoot = '') {
       const fallback = siteRoot + 'assets/results/media/' + image.file;
       backdrop = `<div class="chapter-backdrop letter-film-backdrop" aria-hidden="true">
         <div class="letter-film-frame">
-          <picture><source media="(max-width: 779px)" srcset="${base}-mobile.webp">
-            <img src="${base}.webp" data-fallback="${fallback}" alt="" loading="lazy" decoding="async"></picture>
+          <picture><source media="(max-width: 779px)" srcset="${base}-mobile.webp" data-final="${base}-mobile-end.webp">
+            <img src="${base}.webp" data-final="${base}-end.webp" data-fallback="${fallback}" alt="" loading="lazy" decoding="async"></picture>
           <video id="${id}-film" muted playsinline preload="none"
             data-desktop="${base}.mp4" data-mobile="${base}-mobile.mp4"></video>
         </div>

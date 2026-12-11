@@ -14,7 +14,7 @@ const profile = types[slug];
 const siteRoot = '../';
 const theme = ['element', 'shape'].filter(key => profile[key])
   .map(key => ` data-${key}="${profile[key].toLowerCase()}"`).join('');
-const letterAssetVersion = slug === 'magnet' ? '?v=letter-window-1' : '';
+const letterAssetVersion = slug === 'magnet' ? '?v=letter-window-2' : '';
 const html = `<!doctype html>
 <html lang="en">
 <head>
