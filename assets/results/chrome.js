@@ -60,7 +60,9 @@ export function renderHero(type, quizName, siteRoot = '') {
   return `<section class="result-reveal${chart ? ' with-profile' : ''}"${sectionLabel}>${portrait}
     <div class="result-reveal-copy">
       <div class="result-identity">
+        ${type.heroKicker ? `<p class="result-kicker">${escapeHtml(type.heroKicker)}</p>` : ''}
         <h1 class="result-reveal-title">${escapeHtml(type.name)}</h1>
+        ${type.heroPromise ? `<p class="result-reveal-promise">${escapeHtml(type.heroPromise)}</p>` : ''}
         ${type.heroIntro ? `<p class="result-reveal-eyebrow">${escapeHtml(type.heroIntro)}</p>` : ''}
       </div>
       <div class="result-meaning">

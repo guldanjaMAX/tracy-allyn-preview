@@ -78,6 +78,18 @@ export function renderReport(profile, siteRoot = '') {
   function renderBlock(block) {
     const role = block.role || '';
     switch (block.kind) {
+      case 'kicker':
+        return `<p class="strength-label" id="${block.id}">${block.html}</p>`;
+      case 'disclosure': {
+        const id = block.id ? `id="${block.id}"` : '';
+        if (!block.closeLabel) return disclosure(block.title, renderBlocks(block.blocks), id);
+        return `<details class="chapter-detail letter-fold"><summary><span class="when-closed">${block.title}</span><span class="when-open">${block.closeLabel}</span></summary>
+          <div class="detail-body">${renderBlocks(block.blocks)}<button type="button" class="letter-close" hidden>${block.closeLabel}</button></div></details>`;
+      }
+      case 'chapterAction':
+        if (block.href) return `<a class="chapter-action" href="${block.href}">${block.label}</a>`;
+        return `<button type="button" class="chapter-action" disabled aria-describedby="report-download-status">${block.label}</button>
+          <p class="download-status" id="report-download-status">${block.pending}</p>`;
       case 'group': return renderGroup(block);
       case 'scores': return renderTraitScores(profile);
       case 'list': {
@@ -178,8 +190,20 @@ export function renderReport(profile, siteRoot = '') {
       ${artwork}${anchor}<div class="section-inner"><header class="section-heading">${label}<h2 class="section-title" id="${id}-title">${title}</h2>${subhead}</header>
       <div class="section-body">${copy}${body}</div></div></section>`;
   }
+  function renderInitialChapter(chapter) {
+    const { id, scene, eyebrow, title, blocks } = chapter;
+    const image = profile.chapterImages?.[scene];
+    return `<section class="report-section scene-chapter initial-chapter section-${scene}" id="${id}" aria-labelledby="${id}-title">
+      ${chapterImage(scene, image, siteRoot, true)}<div class="section-inner">
+        <header class="section-heading">${eyebrow ? `<div class="strength-label">${scene === 'superpower' ? traitIcon(profile.superpower) : ''}${eyebrow}</div>` : ''}
+          <h2 class="section-title" id="${id}-title">${title}</h2></header>
+        <div class="section-body">${renderBlocks(blocks)}</div>
+      </div></section>`;
+  }
   const sections = new Map(profile.sections.map(section => [section.id, section]));
-  const path = resultJourney.filter(id => sections.has(id)).map(id => renderSection(sections.get(id))).join('');
+  const path = profile.initialChapters
+    ? profile.initialChapters.map(renderInitialChapter).join('')
+    : resultJourney.filter(id => sections.has(id)).map(id => renderSection(sections.get(id))).join('');
   const chapters = extendedSections(profile);
   if (!chapters.length) return path;
 

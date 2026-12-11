@@ -137,6 +137,66 @@
   background: linear-gradient(90deg, rgb(255 245 232 / 48%), rgb(254 246 235 / 36%) 60%, transparent),
     url("../homepage-directions/media/sunlight.webp") 80% 42% / cover #f2e5d7;
 }
+
+.initial-chapter .section-body {
+  font-size: clamp(1.05rem, 1rem + .3vw, 1.22rem);
+  line-height: 1.55;
+}
+.initial-chapter .section-body > .block-heading {
+  margin-top: 1.45em;
+  color: inherit;
+}
+.initial-chapter .section-body > .strength-label + .block-heading { margin-top: .35rem; }
+.initial-chapter .chapter-detail > summary {
+  text-align: start;
+  text-wrap: pretty;
+}
+.initial-chapter .chapter-detail > summary::after { flex-shrink: 0; }
+.letter-fold:not([open]) .when-open,
+.letter-fold[open] .when-closed { display: none; }
+.initial-chapter .letter-signoff {
+  margin-top: 1.25em;
+  color: var(--scene-accent);
+  font-style: italic;
+}
+.letter-fold .letter-close {
+  min-height: 44px;
+  padding: .4rem 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 650 1rem/1.4 var(--reading);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.initial-chapter.section-invitation .chapter-action {
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 1.35rem;
+  padding: .75rem 1.25rem;
+  border: 1px solid #dfb48d;
+  border-radius: .25rem;
+  background: #e4be9d;
+  color: #2e102b;
+  font: 650 1.05rem/1.4 var(--reading);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.initial-chapter.section-invitation .chapter-action:is(a,button:enabled):hover { background: #f1d2b7; }
+.initial-chapter.section-invitation .chapter-action:focus-visible { outline-color: #fff5e9; }
+.initial-chapter.section-invitation .chapter-action:is(:disabled,[aria-disabled="true"]) {
+  color: #fff6ed;
+  border-color: #ad9787;
+  background: rgb(39 24 33 / 70%);
+  cursor: default;
+}
+.initial-chapter .chapter-action + .download-status {
+  margin-top: .45rem;
+  color: var(--scene-muted);
+  font: 500 1rem/1.5 var(--reading);
+}
 @media (max-width: 779px) {
   .scene-chapter:has(> .chapter-backdrop):not(.section-reading) {
     --scene-width: 100%;

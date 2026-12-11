@@ -51,6 +51,14 @@ function bindScoreInfo() {
 export function bindReportControls() {
   bindChrome();
   bindScoreInfo();
+  for (const button of document.querySelectorAll('.letter-close')) {
+    const letter = button.closest('details');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      letter.open = false;
+      letter.querySelector('summary').focus();
+    });
+  }
   // First reveal collapsed ancestors, then let ordinary links scroll to their target.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');

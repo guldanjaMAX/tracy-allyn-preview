@@ -2,19 +2,15 @@ import { readingBlocks, readingTitle } from "../shared.js";
 
 import { scoreGuide } from '../score-guide.js';
 import { magnetOpenings } from './magnet-openings.js';
+import { initialChapters, initialHero } from './magnet-initial.js';
 
 export default {
   openings: magnetOpenings,
   scoreGuide,
   "slug": "magnet",
   "name": "The Magnet",
-  "heroIntro": "One way to connect in love and at work",
-  "superpowerLabel": "Your superpower: ATTUNEMENT",
-  "recognitionExamples": [
-    "You hear the pause before a friend says, “I’m fine.”",
-    "Your partner lingers in a hug, so you hold on a little longer.",
-    "A teammate gets cut off, and you give them room to finish."
-  ],
+  ...initialHero,
+  initialChapters,
   "element": "Steel",
   "shape": "Square",
   "superpower": "attunement",
