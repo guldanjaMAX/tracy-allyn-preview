@@ -173,14 +173,32 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: var(--letter-focus, 38% 50%);
+  object-position: var(--letter-focus, 50% 50%);
 }
 .letter-film-frame video { opacity: 0; }
 .letter-film-frame video.has-frame { opacity: 1; }
 @media (min-width: 780px) {
+  .scene-chapter.section-introduction:has(> .letter-film-backdrop) {
+    --scene-base: #1c0e1a;
+    --scene-shade: none;
+  }
+  .letter-film-backdrop { container: letter / size; }
   .letter-film-frame {
-    transform: translateX(-8%);
-    mask-image: linear-gradient(90deg, #000 85%, transparent);
+    --letter-focus: 46% 50%;
+    --letter-fade: linear-gradient(90deg, #000 54%, rgb(0 0 0 / 83%) 65%, rgb(0 0 0 / 23%) 85%, transparent);
+    width: 61%;
+    mask-image: var(--letter-fade);
+  }
+  /* Keep the greeting in frame on a tall tablet, including when the letter opens. */
+  @container letter (aspect-ratio < 10/7) {
+    @media (max-aspect-ratio: 10/7) {
+      .letter-film-frame {
+        height: 70vw;
+        top: calc((min(100cqh, 100svh) - 70vw) / 2);
+        mask-image: var(--letter-fade), linear-gradient(transparent, #000 15% 85%, transparent);
+        mask-composite: intersect;
+      }
+    }
   }
 }
 .initial-chapter .letter-signature {
@@ -255,16 +273,13 @@
   .scene-chapter.section-introduction:has(> .letter-film-backdrop) {
     --letter-height: min(89.45vw, 39rem);
     --mobile-photo-room: calc(var(--letter-height) + .65rem);
-    --scene-shade: linear-gradient(180deg, transparent 0, transparent calc(var(--letter-height) * .83), rgb(29 17 27 / 12%) calc(var(--letter-height) * .92), rgb(29 17 27 / 84%) var(--mobile-photo-room), rgb(29 17 27 / 91%) calc(var(--mobile-photo-room) + 7rem));
+    --scene-base: #1d111b;
+    --scene-shade: none;
   }
   .letter-film-frame {
-    background: linear-gradient(rgb(29 17 27 / 45%), rgb(29 17 27 / 70%)), url("media/letter-at-the-window-mobile.webp") right center / auto 170% #251821;
-  }
-  .scene-chapter.section-introduction > .letter-film-backdrop img,
-  .letter-film-frame video {
+    position: relative;
     height: var(--letter-height);
-    object-position: center 85%;
-    mask-image: linear-gradient(#000 94%, transparent);
+    mask-image: linear-gradient(#000 74%, rgb(0 0 0 / 86%) 83%, transparent);
   }
   .scene-chapter.section-scores { background-position: center, 75% center; }
   .scene-chapter.section-superpower { background-size: cover, auto 100%; background-position: center, 71% 50%; }
