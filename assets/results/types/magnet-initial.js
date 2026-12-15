@@ -14,7 +14,7 @@ export const initialChapters = [
   {
     "id": "introduction",
     "scene": "introduction",
-    "letterFilm": "letter-dear-one",
+    "letterFilm": "letter-across-the-table",
     "eyebrow": "COME, SIT WITH ME FOR A MOMENT.",
     "title": "You can rest now.",
     "blocks": [

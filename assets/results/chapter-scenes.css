@@ -184,18 +184,17 @@
   }
   .letter-film-backdrop { container: letter / size; }
   .letter-film-frame {
-    --letter-focus: 46% 50%;
-    --letter-fade: linear-gradient(90deg, #000 54%, rgb(0 0 0 / 83%) 65%, rgb(0 0 0 / 23%) 85%, transparent);
+    --letter-focus: 24% 82%;
+    --letter-fade: linear-gradient(90deg, #000 63%, #000e 70%, #0003 85%, transparent);
     width: 61%;
     mask-image: var(--letter-fade);
   }
-  /* Keep the greeting in frame on a tall tablet, including when the letter opens. */
-  @container letter (aspect-ratio < 10/7) {
-    @media (max-aspect-ratio: 10/7) {
+  /* Keep both the fingertips and the wax seal in frame when the letter is tall. */
+  @container letter (aspect-ratio < 50/27) {
+    @media (max-aspect-ratio: 50/27) {
       .letter-film-frame {
-        height: 70vw;
-        top: calc((min(100cqh, 100svh) - 70vw) / 2);
-        mask-image: var(--letter-fade), linear-gradient(transparent, #000 15% 85%, transparent);
+        height: 54vw;
+        mask-image: var(--letter-fade), linear-gradient(#000 90%, transparent);
         mask-composite: intersect;
       }
     }
@@ -271,7 +270,9 @@
   .scene-chapter.section-invitation > .chapter-backdrop img { object-position: 50% 42%; }
   .scene-chapter.section-introduction:has(> .chapter-backdrop) { --mobile-photo-room: clamp(13rem, 55vw, 20rem); --scene-mobile-focus: 50% 6%; }
   .scene-chapter.section-introduction:has(> .letter-film-backdrop) {
-    --letter-height: min(89.45vw, 39rem);
+    --letter-height: min(76vw, 510px);
+    --letter-focus: 23% 55%;
+    --scene-mobile-focus: var(--letter-focus);
     --mobile-photo-room: calc(var(--letter-height) + .65rem);
     --scene-base: #1d111b;
     --scene-shade: none;
@@ -279,7 +280,7 @@
   .letter-film-frame {
     position: relative;
     height: var(--letter-height);
-    mask-image: linear-gradient(#000 74%, rgb(0 0 0 / 86%) 83%, transparent);
+    mask-image: linear-gradient(#000 88%, #000d 91%, transparent);
   }
   .scene-chapter.section-scores { background-position: center, 75% center; }
   .scene-chapter.section-superpower { background-size: cover, auto 100%; background-position: center, 71% 50%; }

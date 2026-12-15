@@ -90,6 +90,7 @@ export function renderReport(profile, siteRoot = '') {
         if (block.href) return `<a class="chapter-action" href="${block.href}">${block.label}</a>`;
         return `<button type="button" class="chapter-action" disabled aria-describedby="report-download-status">${block.label}</button>
           <p class="download-status" id="report-download-status">${block.pending}</p>`;
+      case 'component': return block.html;
       case 'group': return renderGroup(block);
       case 'scores': return renderTraitScores(profile);
       case 'list': {
@@ -209,7 +210,7 @@ export function renderReport(profile, siteRoot = '') {
     return `<section class="report-section scene-chapter initial-chapter section-${scene}" id="${id}" aria-labelledby="${id}-title">
       ${backdrop}<div class="section-inner">
         <header class="section-heading">${eyebrow ? `<div class="strength-label">${scene === 'superpower' ? traitIcon(profile.superpower) : ''}${eyebrow}</div>` : ''}
-          <h2 class="section-title" id="${id}-title">${title}</h2></header>
+          ${chapter.controls || ''}<h2 class="section-title" id="${id}-title"${chapter.controls ? ' aria-live="polite"' : ''}>${title}</h2></header>
         <div class="section-body">${renderBlocks(blocks)}${letterFilm ? `<img class="letter-signature" src="${siteRoot}assets/logos/tracy-allyn-selected-signature.png" width="1120" height="400" alt="Tracy Allyn" loading="lazy" decoding="async">` : ''}</div>
       </div></section>`;
   }

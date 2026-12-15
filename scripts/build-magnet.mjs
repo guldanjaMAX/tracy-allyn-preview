@@ -3,6 +3,8 @@ import { renderFooter, renderHeader, renderHero } from '../assets/results/chrome
 import { renderReport, renderReportNav } from '../assets/results/report.js';
 import { quizName } from '../assets/results/shared.js';
 import { types } from '../assets/results/catalog.js';
+import { orderDialog } from '../assets/results/order-dialog.js';
+import { renderMagnetFlow } from '../assets/results/types/magnet-flow.js';
 
 const slug = process.argv[2] || 'magnet';
 if (!Object.hasOwn(types, slug) || !types[slug].sections?.length) {
@@ -14,7 +16,7 @@ const profile = types[slug];
 const siteRoot = '../';
 const theme = ['element', 'shape'].filter(key => profile[key])
   .map(key => ` data-${key}="${profile[key].toLowerCase()}"`).join('');
-const letterAssetVersion = slug === 'magnet' ? '?v=letter-dear-one' : '';
+const letterAssetVersion = slug === 'magnet' ? '?v=letter-across-the-table' : '';
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -30,19 +32,22 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="${siteRoot}assets/results/chrome.css">
   <link rel="stylesheet" href="${siteRoot}assets/results/report.css">
   <link rel="stylesheet" href="${siteRoot}assets/results/chapter-scenes.css${letterAssetVersion}">
-  <link rel="stylesheet" href="${siteRoot}assets/results/reading-guide.css">
+  ${slug === 'magnet' ? `<link rel="stylesheet" href="${siteRoot}assets/results/magnet-flow.css">
+  <link rel="stylesheet" href="${siteRoot}assets/results/order.css">
+  <script type="module" src="${siteRoot}assets/results/order.js"></script>
+  <script type="module" src="${siteRoot}assets/results/magnet-flow.js"></script>` : `<link rel="stylesheet" href="${siteRoot}assets/results/reading-guide.css">`}
   <noscript><style>.result-menu-trigger { display: none; }</style></noscript>
   <script type="module" src="${siteRoot}assets/results/static-page.js${letterAssetVersion}"></script>
 </head>
 <body${theme}>
   <a class="result-skip" href="#main-content">Skip to your result</a>
-  ${renderHeader(siteRoot)}
+  ${slug === 'magnet' ? renderMagnetFlow(profile, siteRoot) + orderDialog({assets: '../assets/', report: './report/', pdf: './report/The-Magnet.pdf'}) : `${renderHeader(siteRoot)}
   <main id="main-content" class="result-main" tabindex="-1">
     ${renderHero(profile, quizName, siteRoot)}
     ${renderReportNav(profile)}
     ${renderReport(profile, siteRoot)}
   </main>
-  ${renderFooter(profile.sections.some(section => section.id === 'practice'), siteRoot)}
+  ${renderFooter(profile.sections.some(section => section.id === 'practice'), siteRoot)}`}
 </body>
 </html>
 `;
