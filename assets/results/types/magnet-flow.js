@@ -170,7 +170,7 @@ function initialResult(profile) {
 export function renderMagnetFlow(profile, siteRoot) {
   const result = initialResult(profile);
   return `<div id="flow">
-    <header class="result-masthead"><div class="result-signature" role="img" aria-label="Tracy Allyn"><span></span></div><a href="#practice">Try Day 1 ↓</a></header>
+    <header class="result-masthead"><div class="result-signature" role="img" aria-label="Tracy Allyn"><span></span></div></header>
     <main class="result-main" id="main-content" tabindex="-1">
       ${renderHero(result, 'Your result', siteRoot)}
       ${renderReport(result, siteRoot)}
