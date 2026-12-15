@@ -52,7 +52,6 @@ function bindLetterFilm() {
   const frame = document.querySelector('.letter-film-frame');
   if (!frame) return;
   const video = frame.querySelector('video');
-  const button = frame.querySelector('.letter-replay');
   const still = frame.querySelector('img');
   const mobileStill = frame.querySelector('source');
   const first = { desktop: still.getAttribute('src'), mobile: mobileStill.getAttribute('srcset') };
@@ -63,19 +62,15 @@ function bindLetterFilm() {
   }
   if (still.complete && !still.naturalWidth) restoreLetterStill();
   else still.addEventListener('error', restoreLetterStill, {once: true});
-  if (!button || !video.canPlayType('video/mp4')) return;
+  if (!video.canPlayType('video/mp4')) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = window.matchMedia('(max-width: 779px)');
   const connection = navigator.connection;
-  const manualOnly = () => reduced.matches || connection?.saveData;
+  // Decorative film only. Keep the still image when autoplay is unavailable.
+  const preferStill = () => reduced.matches || connection?.saveData;
   let phase = 'idle';
   let playId = 0;
-
-  function control(label) {
-    button.hidden = !label;
-    if (label) button.querySelector('span').textContent = label;
-  }
 
   function reset() {
     ++playId;
@@ -84,26 +79,22 @@ function bindLetterFilm() {
     video.classList.remove('has-frame');
     mobileStill.srcset = first.mobile;
     still.src = first.desktop;
-    control(manualOnly() ? 'Play video' : '');
   }
 
-  function start(manual = false) {
+  function start() {
     const id = ++playId;
     const src = mobile.matches ? video.dataset.mobile : video.dataset.desktop;
     if (video.getAttribute('src') !== src || video.error) video.src = src;
     else if (video.readyState) video.currentTime = 0;
     phase = 'playing';
     video.muted = true;
-    control(manual ? 'Replay' : '');
     video.play().catch(() => {
       if (id !== playId) return;
       phase = 'waiting';
       video.classList.remove('has-frame');
-      control('Play video');
     });
   }
 
-  button.addEventListener('click', () => start(true));
   video.addEventListener('playing', () => {
     if (phase === 'playing') video.classList.add('has-frame');
   });
@@ -116,13 +107,11 @@ function bindLetterFilm() {
     }, {once: true});
     mobileStill.srcset = mobileStill.dataset.final;
     still.src = still.dataset.final;
-    control('Replay');
   });
   video.addEventListener('error', () => {
     if (phase !== 'playing') return;
     phase = 'waiting';
     video.classList.remove('has-frame');
-    control('Play video');
   });
 
   // Measure the sticky film, not the whole letter, which grows when opened.
@@ -136,7 +125,7 @@ function bindLetterFilm() {
       if (phase !== 'idle') reset();
       return;
     }
-    if (phase === 'idle' && !document.hidden && !manualOnly() &&
+    if (phase === 'idle' && !document.hidden && !preferStill() &&
         fraction >= 0.7 && top <= viewport * 0.55) start();
   }
 
@@ -164,7 +153,6 @@ function bindLetterFilm() {
     if (document.hidden && phase === 'playing') reset();
     else schedule();
   });
-  control(manualOnly() ? 'Play video' : '');
   schedule();
 }
 

@@ -198,16 +198,12 @@ export function renderReport(profile, siteRoot = '') {
     if (letterFilm) {
       const base = siteRoot + 'assets/results/media/' + letterFilm;
       const fallback = siteRoot + 'assets/results/media/' + image.file;
-      backdrop = `<div class="chapter-backdrop letter-film-backdrop">
+      backdrop = `<div class="chapter-backdrop letter-film-backdrop" aria-hidden="true">
         <div class="letter-film-frame">
           <picture><source media="(max-width: 779px)" srcset="${base}-mobile.webp" data-final="${base}-mobile-end.webp">
             <img src="${base}.webp" data-final="${base}-end.webp" data-fallback="${fallback}" alt="" loading="lazy" decoding="async"></picture>
           <video id="${id}-film" muted playsinline preload="none" aria-hidden="true"
             data-desktop="${base}.mp4" data-mobile="${base}-mobile.mp4"></video>
-          <button type="button" class="letter-replay" aria-controls="${id}-film" hidden>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>
-            <span>Replay</span>
-          </button>
         </div>
       </div>`;
     }
