@@ -12,13 +12,13 @@
   <link rel="stylesheet" href="../assets/results/base.css">
   <link rel="stylesheet" href="../assets/results/chrome.css">
   <link rel="stylesheet" href="../assets/results/report.css">
-  <link rel="stylesheet" href="../assets/results/chapter-scenes.css?v=letter-across-the-table">
+  <link rel="stylesheet" href="../assets/results/chapter-scenes.css?v=letter-replay-1">
   <link rel="stylesheet" href="../assets/results/magnet-flow.css">
   <link rel="stylesheet" href="../assets/results/order.css">
   <script type="module" src="../assets/results/order.js"></script>
   <script type="module" src="../assets/results/magnet-flow.js"></script>
   <noscript><style>.result-menu-trigger { display: none; }</style></noscript>
-  <script type="module" src="../assets/results/static-page.js?v=letter-across-the-table"></script>
+  <script type="module" src="../assets/results/static-page.js?v=letter-replay-1"></script>
 </head>
 <body data-element="steel" data-shape="square">
   <a class="result-skip" href="#main-content">Skip to your result</a>
@@ -54,12 +54,16 @@
     </div>
   </section>
       <section class="report-section scene-chapter initial-chapter section-introduction" id="introduction" aria-labelledby="introduction-title">
-      <div class="chapter-backdrop letter-film-backdrop" aria-hidden="true">
+      <div class="chapter-backdrop letter-film-backdrop">
         <div class="letter-film-frame">
           <picture><source media="(max-width: 779px)" srcset="../assets/results/media/letter-across-the-table-mobile.webp" data-final="../assets/results/media/letter-across-the-table-mobile-end.webp">
             <img src="../assets/results/media/letter-across-the-table.webp" data-final="../assets/results/media/letter-across-the-table-end.webp" data-fallback="../assets/results/media/note-letter" alt="" loading="lazy" decoding="async"></picture>
-          <video id="introduction-film" muted playsinline preload="none"
+          <video id="introduction-film" muted playsinline preload="none" aria-hidden="true"
             data-desktop="../assets/results/media/letter-across-the-table.mp4" data-mobile="../assets/results/media/letter-across-the-table-mobile.mp4"></video>
+          <button type="button" class="letter-replay" aria-controls="introduction-film" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>
+            <span>Replay</span>
+          </button>
         </div>
       </div><div class="section-inner">
         <header class="section-heading"><div class="strength-label">COME, SIT WITH ME FOR A MOMENT.</div>

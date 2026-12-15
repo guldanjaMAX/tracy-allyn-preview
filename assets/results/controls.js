@@ -51,60 +51,121 @@ function bindScoreInfo() {
 function bindLetterFilm() {
   const frame = document.querySelector('.letter-film-frame');
   if (!frame) return;
+  const video = frame.querySelector('video');
+  const button = frame.querySelector('.letter-replay');
   const still = frame.querySelector('img');
   const mobileStill = frame.querySelector('source');
+  const first = { desktop: still.getAttribute('src'), mobile: mobileStill.getAttribute('srcset') };
   function restoreLetterStill() {
+    if (!still.dataset.fallback) return;
     mobileStill.srcset = still.dataset.fallback + '-mobile.webp';
     still.src = still.dataset.fallback + '.webp';
   }
   if (still.complete && !still.naturalWidth) restoreLetterStill();
   else still.addEventListener('error', restoreLetterStill, {once: true});
+  if (!button || !video.canPlayType('video/mp4')) return;
 
-  const video = frame.querySelector('video');
-  if (!window.IntersectionObserver || !video.canPlayType('video/mp4')) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 779px)');
   const connection = navigator.connection;
-  let visible = false;
-  function sync() {
-    if (frame.dataset.completed) return;
-    if (reduced.matches || connection?.saveData) {
-      video.pause();
-      video.classList.remove('has-frame');
-      return;
-    }
-    if (!visible || document.hidden) {
-      video.pause();
-      return;
-    }
-    if (video.ended || video.error) return;
-    if (!video.hasAttribute('src')) {
-      const mobile = window.matchMedia('(max-width: 779px)').matches;
-      video.src = mobile ? video.dataset.mobile : video.dataset.desktop;
-    }
-    video.play().catch(() => {}); // Browsers that block autoplay leave the poster visible.
+  const manualOnly = () => reduced.matches || connection?.saveData;
+  let phase = 'idle';
+  let playId = 0;
+
+  function control(label) {
+    button.hidden = !label;
+    if (label) button.querySelector('span').textContent = label;
   }
-  video.addEventListener('playing', () => video.classList.add('has-frame'));
-  // Safari may discard the decoded video when it leaves the viewport.
-  video.addEventListener('ended', () => {
-    frame.dataset.completed = 'true';
-    observer.disconnect();
-    still.removeEventListener('error', restoreLetterStill);
-    still.addEventListener('load', () => {
+
+  function reset() {
+    ++playId;
+    video.pause();
+    phase = 'idle';
+    video.classList.remove('has-frame');
+    mobileStill.srcset = first.mobile;
+    still.src = first.desktop;
+    control(manualOnly() ? 'Play video' : '');
+  }
+
+  function start(manual = false) {
+    const id = ++playId;
+    const src = mobile.matches ? video.dataset.mobile : video.dataset.desktop;
+    if (video.getAttribute('src') !== src || video.error) video.src = src;
+    else if (video.readyState) video.currentTime = 0;
+    phase = 'playing';
+    video.muted = true;
+    control(manual ? 'Replay' : '');
+    video.play().catch(() => {
+      if (id !== playId) return;
+      phase = 'waiting';
       video.classList.remove('has-frame');
-      video.hidden = true;
+      control('Play video');
+    });
+  }
+
+  button.addEventListener('click', () => start(true));
+  video.addEventListener('playing', () => {
+    if (phase === 'playing') video.classList.add('has-frame');
+  });
+  // Keep the wax seal in view even when Safari discards its decoded frame.
+  video.addEventListener('ended', () => {
+    if (phase !== 'playing' || !video.ended) return;
+    phase = 'finished';
+    still.addEventListener('load', () => {
+      if (phase === 'finished') video.classList.remove('has-frame');
     }, {once: true});
     mobileStill.srcset = mobileStill.dataset.final;
     still.src = still.dataset.final;
-  }, {once: true});
-  video.addEventListener('error', () => video.classList.remove('has-frame'));
-  reduced.addEventListener('change', sync);
-  connection?.addEventListener?.('change', sync);
-  document.addEventListener('visibilitychange', sync);
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
+    control('Replay');
   });
-  observer.observe(video);
+  video.addEventListener('error', () => {
+    if (phase !== 'playing') return;
+    phase = 'waiting';
+    video.classList.remove('has-frame');
+    control('Play video');
+  });
+
+  // Measure the sticky film, not the whole letter, which grows when opened.
+  // A separate exit threshold prevents retriggering on tiny scroll movements.
+  function sync() {
+    const { top, bottom, height } = frame.getBoundingClientRect();
+    const viewport = window.innerHeight;
+    const visible = Math.min(bottom, viewport) - Math.max(top, 0);
+    const fraction = height ? visible / Math.min(height, viewport) : 0;
+    if (fraction < 0.1 || (window.scrollY <= 0 && top > 0)) {
+      if (phase !== 'idle') reset();
+      return;
+    }
+    if (phase === 'idle' && !document.hidden && !manualOnly() &&
+        fraction >= 0.7 && top <= viewport * 0.55) start();
+  }
+
+  let pending = false;
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      sync();
+    });
+  }
+  function settingsChanged() {
+    reset();
+    schedule();
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pageshow', schedule);
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(frame);
+  reduced.addEventListener('change', settingsChanged);
+  mobile.addEventListener('change', settingsChanged);
+  connection?.addEventListener?.('change', settingsChanged);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && phase === 'playing') reset();
+    else schedule();
+  });
+  control(manualOnly() ? 'Play video' : '');
+  schedule();
 }
 
 export function bindReportControls() {

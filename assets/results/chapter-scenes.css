@@ -177,6 +177,28 @@
 }
 .letter-film-frame video { opacity: 0; }
 .letter-film-frame video.has-frame { opacity: 1; }
+/* Leave the writing and links interactive while the film control sits behind the text column. */
+.section-introduction:has(> .letter-film-backdrop) > .section-inner { pointer-events: none; }
+.section-introduction:has(> .letter-film-backdrop) > .section-inner > * { pointer-events: auto; }
+.letter-film-frame .letter-replay {
+  position: absolute;
+  left: clamp(18px, 4vw, 66px);
+  bottom: max(14%, 24px);
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .55rem 1rem;
+  border: 1px solid #ffeed693;
+  border-radius: 99px;
+  color: #fff9f0;
+  background: rgb(37 12 31 / 86%);
+  font: 600 1rem/1.25 Figtree, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.letter-film-frame .letter-replay:hover { background: #36132f; }
+.letter-film-frame .letter-replay:focus-visible { box-shadow: 0 0 0 8px #36132f; }
 @media (min-width: 780px) {
   .scene-chapter.section-introduction:has(> .letter-film-backdrop) {
     --scene-base: #1c0e1a;
@@ -270,8 +292,8 @@
   .scene-chapter.section-invitation > .chapter-backdrop img { object-position: 50% 42%; }
   .scene-chapter.section-introduction:has(> .chapter-backdrop) { --mobile-photo-room: clamp(13rem, 55vw, 20rem); --scene-mobile-focus: 50% 6%; }
   .scene-chapter.section-introduction:has(> .letter-film-backdrop) {
-    --letter-height: min(76vw, 510px);
-    --letter-focus: 23% 55%;
+    --letter-height: min(76vw, 510px, 100svh);
+    --letter-focus: 23% 82%;
     --scene-mobile-focus: var(--letter-focus);
     --mobile-photo-room: calc(var(--letter-height) + .65rem);
     --scene-base: #1d111b;

@@ -1,3 +1,3 @@
-import { bindReportControls } from './controls.js?v=letter-window-2';
+import { bindReportControls } from './controls.js?v=letter-replay-1';
 
 bindReportControls();
