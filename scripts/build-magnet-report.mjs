@@ -42,6 +42,7 @@ function photo(name, cover = false) {
     'potential-garden',
     'shadow-stage',
     'energy-gesture',
+    'energy-citrus',
   ].includes(name);
   return `<picture class="photo" aria-hidden="true">${mobile ? `<source media="(max-width: 760px)" srcset="${imageSrc(name, true)}">` : ''}<img src="${imageSrc(name)}" alt="" ${cover ? 'fetchpriority="high"' : 'loading="lazy"'}></picture>`;
 }
@@ -93,6 +94,7 @@ function momentPanels() {
       .map(
         (m, i) => `
     <div class="scene" id="${m.id}" ${i ? 'hidden' : ''}>
+      <small class="workbook-ref">Workbook · Page ${i + 5}</small>
       <p>${m.scene}</p><p>${m.signal}</p><blockquote>${m.words}</blockquote>
       <a href="#practice" data-use="${m.id}" class="under">Practice this moment ${down}</a>
     </div>`,
@@ -107,7 +109,7 @@ function workbook() {
     map.days
       .map(
         (d, i) => `<div class="day" id="${days[i].id}" ${i ? 'hidden' : ''}>
-    <h3 tabindex="-1">${d.title}</h3>
+    <h3 tabindex="-1">${d.title}</h3><small class="workbook-ref">Workbook · Page ${i + 9}</small>
     <p><strong>${d.question}</strong> ${d.copy}</p>
     ${
       i === 0
@@ -162,7 +164,12 @@ function chapter(c, i) {
         ${special}
         ${c.signoff ? `<blockquote>${c.signoff}</blockquote>${sign}` : ''}
         ${folds.map(([title, ...lines]) => `<details><summary>${title}</summary>${lines.map((l) => `<p>${l}</p>`).join('')}</details>`).join('')}
-        ${id === 'week' ? `<div class="actions">${orderButton('Get my workbook · $12')}<a href="#practice" class="under">Back to the practice ↑</a></div>` : ''}
+        ${id === 'week' ? `<div id="workshop-return-invite" hidden>
+          <h3>Is there one sentence you’d like to rehearse?</h3>
+          <p>Try saying your answer from page 12 out loud. If you’d like someone on the other side of that conversation, bring one sentence to Tracy’s two-hour workshop.</p>
+          <button type="button" class="under" aria-haspopup="dialog" aria-controls="order">See Tracy’s workshop · $149 ${next}</button>
+        </div>
+        <div class="actions">${orderButton('Get my workbook · $12')}<a href="#practice" class="under">Back to the practice ↑</a></div>` : ''}
       </div>
       ${id === 'pattern' ? renderShape(profile) : ''}
     </div>
@@ -180,10 +187,10 @@ let html = `<!doctype html>
   <title>${map.cover.title} · Your Erotic Leadership Map | Tracy Allyn</title>
   <link rel="icon" href="${source}favicon/fireball.ico">
   <link rel="stylesheet" href="${source}identity-layouts/fonts.css">
-  <link rel="stylesheet" href="${source}results/map.css?v=workbook-1">
-  <link rel="stylesheet" href="${source}results/order.css?v=desire-1">
-  <script src="${source}results/order.js?v=workbook-1" defer></script>
-  <script src="${source}results/map.js" defer></script>
+  <link rel="stylesheet" href="${source}results/map.css?v=journey-2">
+  <link rel="stylesheet" href="${source}results/order.css?v=journey-2">
+  <script src="${source}results/order.js?v=journey-2" defer></script>
+  <script src="${source}results/map.js?v=journey-2" defer></script>
 </head>
 <body>
   <a href="#pattern" class="skip">Skip to your traits</a>
@@ -198,6 +205,7 @@ let html = `<!doctype html>
       <h1 id="title">${map.cover.title}</h1>
       <p class="lead">${map.cover.lead}</p>
       <p>${map.cover.copy}</p>
+      <p class="map-start">Choose a conversation, try a line from the workbook and make it your own.</p>
       <div class="actions"><a class="primary" href="#pattern">Read your map ${down}</a><a class="under" href="#practice">Go to the practice</a></div>
     </div></div>
     <nav class="bounds strip" aria-label="Report chapters">${toc}</nav>

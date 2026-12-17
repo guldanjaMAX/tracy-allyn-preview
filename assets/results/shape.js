@@ -50,6 +50,8 @@ export function renderShape(type) {
       <polygon class="shape-fill" points="${svgPoints(vertices)}" fill="#D4B79D" fill-opacity=".5" stroke="currentColor" stroke-width="2"/>
       <g class="shape-points" fill="currentColor">${vertices.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="3.5"/>`).join('')}</g>
       ${labels}
-    </svg><figcaption class="shape-legend">${caption}</figcaption>
+    </svg><figcaption class="shape-legend">${type.showScoreHelp
+      ? '<button type="button" id="score-help" aria-haspopup="dialog" aria-controls="score-key">How to read my scores <span aria-hidden="true">ⓘ</span></button>'
+      : caption}</figcaption>
   </figure>`;
 }

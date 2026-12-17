@@ -1,5 +1,7 @@
 // Reviewed initial result. The full map has its own route and does not render here.
-import { resultJourney } from '../shared.js';
+import { resultJourney, traitDefinitions } from '../shared.js';
+import { traitIcon } from '../trait-icons.js';
+import { displayScore } from '../shape.js';
 import { renderHero } from '../chrome.js';
 import { renderReport } from '../report.js';
 
@@ -127,7 +129,7 @@ const switches = `<div class="moments">
 </div>`;
 const prompts = `<div class="stories" aria-live="polite" aria-atomic="true">
   <div id="love" data-stem="I am the person who asks for the birthday I want." data-voice="I’d love a quiet dinner just the two of us this year. Can we go to that little place by the water?">
-    <p><span class="phone-transcript">You get a text. “${birthdayText.join(' ')}” </span>You’re halfway through typing “Sure!” when you realize you haven’t asked yourself what you’d like to do.</p>
+    <p><span class="phone-transcript">You get a text. “${birthdayText.join(' ')}” </span>You’re halfway through typing “Sure!” before you’ve even thought about it. How would you like to spend your birthday?</p>
   </div>
   <div id="close" hidden data-title="Before you follow their lead…" data-stem="I am the person who asks for the kiss I want." data-voice="Could we just kiss for a while? I love this part.">
     <p>Your partner leans in for a kiss. You feel their pace quicken. For a moment, pay attention to your own pace.</p>
@@ -139,17 +141,18 @@ const prompts = `<div class="stories" aria-live="polite" aria-atomic="true">
 const exercise = `<div class="exercise">
   <label for="sentence">What do I desire in this moment?</label>
   <textarea id="sentence" rows="2" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="I’d like…" aria-describedby="privacy"></textarea>
-  <small id="privacy">Write here or on paper. Your words stay on this page and clear when you reload.</small>
+  <small id="privacy">Your answer stays here until you reload. It won’t transfer to your workbook.</small>
   <details class="wordhelp"><summary>Show me an example</summary><p id="voice"></p></details>
   <button type="button" id="speak" aria-expanded="false" aria-controls="ritual">Practice saying it</button>
   <div id="ritual" hidden><p id="readback" aria-live="polite"></p>
+    <button type="button" id="keep-answer" hidden>Save my sentence (.txt)</button>
     <p>Notice how it feels to hear your own answer. Now try finishing “I am the person who…”</p>
     <blockquote id="model"></blockquote>
     <p>Keep your sentence on paper. If you’d like to hear your voice tomorrow, record yourself saying it slowly ten times on your phone.</p>
   </div>
 </div>`;
 const followUp = `<div class="start">
-  <p>Tomorrow, take a quiet minute to come back to your words.</p>
+  <p>Tomorrow, take a quiet minute to come back to your words. All three practices are free.</p>
   <button id="follow" aria-haspopup="dialog">See Days 2 &amp; 3</button>
 </div>`;
 
@@ -160,7 +163,17 @@ const fold = (title, ...lines) => ({ kind: 'disclosure', title, blocks: lines.ma
 function initialResult(profile, siteRoot) {
   return {
     ...profile,
-    heroKicker: 'YOU AT YOUR HIGHEST POTENTIAL',
+    heroKicker: 'HOW YOU LOVE AND LEAD',
+    heroAction: 'Read Tracy’s letter',
+    showScoreHelp: true,
+    chapterImages: {
+      ...profile.chapterImages,
+      shadow: {
+        file: 'story-listening', width: 1672, height: 941,
+        mobileWidth: 762, mobileHeight: 941, mobileMaxWidth: 779,
+        alt: 'Two people in conversation across a table.',
+      },
+    },
     heroPromise: 'People tell you their secrets before the appetizers arrive.',
     initialChapters: [
       {
@@ -195,8 +208,8 @@ function initialResult(profile, siteRoot) {
         title: '“You were saying something about your sister?”',
         blocks: [
           p('Someone starts a story at dinner and gets talked over. A few minutes later, you turn back to them. You remembered where they left off. They get to finish.'),
-          p('You noticed the exact second they went quiet. People might mistake that for warmth. It’s your gift.'),
-          p('<strong>When the mood in a room shifts, something in you shifts too.</strong>'),
+          p('You noticed the exact second they went quiet. That’s attunement. You heard what mattered to them and made room for it.'),
+          p('<strong>What happens when you give yourself that same attention?</strong>'),
         ],
       },
       {
@@ -211,6 +224,7 @@ function initialResult(profile, siteRoot) {
           fold(
             '“But I’m a confident and decisive person.”',
             '<strong>I believe you. So was I.</strong>',
+            'Ask the people who worked for me and they would tell you I was supremely confident, and that I made the hard decisions when the time came. They would be right.',
             'What they could not see was how tight my body was. Or how long I kept perfecting something that was already finished.',
             'Inner authority means trusting your values, intuition, and judgment as the primary guide for your decisions. How much effort did it take to make your last hard call?',
           ),
@@ -226,7 +240,7 @@ function initialResult(profile, siteRoot) {
         controls: switches,
         backdrop: practicePhone(siteRoot),
         eyebrow: 'Day 1  /  Name what you want',
-        title: 'Before you say “whatever works for you”…',
+        title: 'Before you text back “Sure!”',
         blocks: [
           component(prompts),
           p('Pause. Take a breath. Give yourself a minute to answer.'),
@@ -243,6 +257,7 @@ function initialResult(profile, siteRoot) {
           p('You peel an orange. A little oil sprays onto your fingers. You lift them to your nose and take a second breath, just because it smells so good.'),
           p('That second breath interests me. You felt pleasure and chose to stay with it a little longer.'),
           p('When I talk about erotic energy, I’m talking about your life force, your vitality, <strong>the felt sense of wanting.</strong>'),
+          p('Now think of a kiss you wished had lasted a little longer. Could you ask for another?'),
           component(`<aside class="study" aria-label="Research on intimacy">
             <p><strong>What happens when your pleasure matters, too?</strong> Researchers followed 122 couples for 21 days. On days when people focused on their partner’s sexual needs at the expense of their own, they reported less sexual satisfaction.</p>
             <a href="https://static1.squarespace.com/static/60465101340348032b488a55/t/6092bf3c85fe866bc422e58b/1620229949024/2019-JSPR-Impett-et-al.pdf" target="_blank" rel="noopener noreferrer">Read the couples study (PDF) ↗</a>
@@ -262,18 +277,39 @@ function initialResult(profile, siteRoot) {
         eyebrow: 'The Magnet  /  Digital workbook',
         title: 'What did you almost say?',
         blocks: [
-          p('Think of the conversation you keep replaying. Borrow a line for a date, a kiss or a tough meeting. Then write it in your own words.'),
+          p('<strong>“I loved that first kiss. Can we go that slowly again?”</strong>'),
+          p('Find words for a date or a tough meeting. Write your version, then revisit how it went.'),
           component(insideWorkbook(siteRoot)),
           component(
             '<button class="chapter-action" type="button" data-order aria-haspopup="dialog" aria-controls="order">Get my workbook · $12</button>',
           ),
-          { role: 'download-status', html: 'A 12-page fillable PDF with three days of practice. Print it or type your answers. Online Map included.' },
+          { role: 'download-status', html: '12-page fillable PDF and online Map. Type your answers or print a copy.' },
           p('<a class="quietlink" href="#practice">Back to my practice ↑</a>'),
         ],
       },
     ],
     sections: profile.sections.filter((s) => resultJourney.includes(s.id)),
   };
+}
+
+function scoreHelp(profile) {
+  const rows = Object.keys(profile.scores).map((key) => {
+    const score = displayScore(profile.scores[key]);
+    const guide = profile.scoreGuide[key];
+    return `<details>
+      <summary>${traitIcon(key)}<span>${traitDefinitions[key].name}</span><strong>${score}</strong></summary>
+      <p>${guide.definition}</p>
+      <p>${guide.levels[score].relationship}</p>
+    </details>`;
+  }).join('');
+  return `<dialog id="score-key" aria-labelledby="score-title">
+    <form method="dialog"><button autofocus aria-label="Close scores">×</button></form>
+    <h2 id="score-title">Your four traits</h2>
+    <p>You might hear the hesitation in someone else’s yes before you hear it in your own. Choose a trait to see an example.</p>
+    <p><strong>High</strong> means a trait comes easily. <strong>Medium</strong> means it varies. <strong>Low</strong> means it may take more effort under pressure.</p>
+    ${rows}
+    <p class="score-note">Use these answers as a starting point for reflection. Keep what fits.</p>
+  </dialog>`;
 }
 
 export function renderMagnetFlow(profile, siteRoot) {
@@ -285,14 +321,16 @@ export function renderMagnetFlow(profile, siteRoot) {
       ${renderReport(result, siteRoot)}
     </main>
     ${reader}
+    ${scoreHelp(result)}
     <dialog id="emails" aria-labelledby="dialogtitle">
       <h2 id="dialogtitle" tabindex="-1" autofocus>The next two days</h2>
       <h3>Day 2 &nbsp; / &nbsp; Come back to your words</h3>
       <p>Find a quiet spot. Reread your sentence or play your recording. Say the sentence silently. Do you feel your shoulders drop or your breath deepen? Stay with what you notice for thirty to sixty seconds.</p>
       <h3>Day 3 &nbsp; / &nbsp; Catch the moment</h3>
       <p>Remember a date or meeting when you adjusted to what someone else wanted. Did you hold your breath or start talking faster? Notice what happened in your body, then read or listen to your sentence again. What do you want to say this time?</p>
+      <p class="save-explanation">This file includes the instructions only. Save your own sentence separately if you want to keep it.</p>
       <form method="dialog">
-        <button type="button" class="save-practices" id="save-practices">Save both practices (.txt)</button>
+        <button type="button" class="save-practices" id="save-practices">Save Days 2 and 3 (.txt)</button>
         <button class="panel-action">Back to the practice</button>
       </form>
     </dialog>

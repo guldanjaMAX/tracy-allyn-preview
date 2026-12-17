@@ -1,5 +1,6 @@
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
+$('#score-help').onclick = () => $('#score-key').showModal();
 const firstHeadline = $('#practice-title').textContent;
 const input = $('#sentence'),
   drafts = new Map();
@@ -30,6 +31,7 @@ for (const b of $$('[data-example]')) b.onclick = () => showMoment(b);
 showMoment($('[data-example=love]'));
 function words() {
   const s = input.value.trim();
+  $('#keep-answer').hidden = !s;
   $('#readback').textContent = s || 'Read your answer from the page, or say it quietly to yourself.';
 }
 input.addEventListener('input', words);
@@ -44,16 +46,23 @@ $('#speak').onclick = () => {
 };
 $('#follow').onclick = () => $('#emails').showModal();
 
-// Only the general guidance is exported. Private reflections stay on the page.
-$('#save-practices').onclick = () => {
-  const lines = $$('#emails h3, #emails p').map((el) => el.textContent);
+// Save a personal line only by explicit request. General instructions never include it.
+function saveText(name, lines) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([lines.join('\n\n')], { type: 'text/plain;charset=utf-8' }));
-  a.download = 'My-next-two-days.txt';
+  a.download = name;
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+$('#save-practices').onclick = () => {
+  const lines = $$('#emails h3, #emails p:not(.save-explanation)').map((el) => el.textContent);
+  saveText('My-next-two-days.txt', lines);
+};
+$('#keep-answer').onclick = () => {
+  const sentence = input.value.trim();
+  if (sentence) saveText('My-sentence.txt', [sentence]);
 };
 
 // Reuse the thumbnail source so the large view also works offline.

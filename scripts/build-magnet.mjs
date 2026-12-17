@@ -32,10 +32,10 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="${siteRoot}assets/results/chrome.css">
   <link rel="stylesheet" href="${siteRoot}assets/results/report.css">
   <link rel="stylesheet" href="${siteRoot}assets/results/chapter-scenes.css${letterAssetVersion}">
-  ${slug === 'magnet' ? `<link rel="stylesheet" href="${siteRoot}assets/results/magnet-flow.css?v=workbook-1">
-  <link rel="stylesheet" href="${siteRoot}assets/results/order.css?v=desire-1">
-  <script type="module" src="${siteRoot}assets/results/order.js?v=workbook-1"></script>
-  <script type="module" src="${siteRoot}assets/results/magnet-flow.js?v=workbook-1"></script>` : `<link rel="stylesheet" href="${siteRoot}assets/results/reading-guide.css">`}
+  ${slug === 'magnet' ? `<link rel="stylesheet" href="${siteRoot}assets/results/magnet-flow.css?v=journey-2">
+  <link rel="stylesheet" href="${siteRoot}assets/results/order.css?v=journey-2">
+  <script type="module" src="${siteRoot}assets/results/order.js?v=journey-2"></script>
+  <script type="module" src="${siteRoot}assets/results/magnet-flow.js?v=journey-2"></script>` : `<link rel="stylesheet" href="${siteRoot}assets/results/reading-guide.css">`}
   <noscript><style>.result-menu-trigger { display: none; }</style></noscript>
   <script type="module" src="${siteRoot}assets/results/static-page.js${letterAssetVersion}"></script>
 </head>

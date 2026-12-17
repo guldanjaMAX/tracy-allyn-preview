@@ -279,3 +279,12 @@ dialog::backdrop { background: #1b061bd4; }
   .score-figure { max-width: 275px; }
   .copy { max-width: none; }
 }
+
+#workshop-return-invite { border-block: 1px solid var(--rule); padding-block: 1.35rem; margin-top: 1.7rem; }
+#workshop-return-invite p { margin-top: .8rem; font-size: .96em; }
+#workshop-return-invite button { margin-top: .55rem; color: var(--wine); text-align: left; }
+#workshop-return-invite:not([hidden]) + .actions { margin-top: .8em; }
+#workshop-return-invite:not([hidden]) + .actions .download {
+  background: none; text-decoration: underline; text-underline-offset: .3em; color: var(--ink); padding: 0;
+}
+.workbook-ref { color: var(--accent); font-weight: 600; margin: .45em 0 0; }

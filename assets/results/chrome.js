@@ -70,7 +70,7 @@ export function renderHero(type, quizName, siteRoot = '') {
         ${type.recognitionExamples?.length
           ? `<ul class="result-reveal-examples">${type.recognitionExamples.map(example => `<li>${escapeHtml(example)}</li>`).join('')}</ul>`
           : type.promise ? `<p class="result-reveal-lead">${escapeHtml(type.promise)}</p>` : ''}
-        ${firstChapter ? `<div class="result-actions"><a class="result-explore" href="#${sectionAnchor(firstChapter)}">Read my profile</a></div>` : ''}
+        ${firstChapter ? `<div class="result-actions"><a class="result-explore" href="#${sectionAnchor(firstChapter)}">${escapeHtml(type.heroAction || 'Read my profile')}</a></div>` : ''}
       </div>
       ${chart}
     </div>

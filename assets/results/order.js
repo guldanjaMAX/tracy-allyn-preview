@@ -12,10 +12,18 @@
   const key = 'tracy.magnet-demo.complete';
   const workshop = find('#workshop');
   const offerKey = 'tracy.magnet-demo.workshop';
+  const workshopReturn = document.getElementById('workshop-return-invite');
   let done = false;
   let choice = 'invite';
 
+  function updateInvitation() {
+    if (workshopReturn) workshopReturn.hidden = !done || choice !== 'invite';
+  }
   function showOffer(step, moveFocus = true) {
+    updateInvitation();
+    modal.classList.toggle('reviewing-workshop', step === 'confirm' && done);
+    modal.setAttribute('aria-labelledby', step === 'confirm' ? 'workshop-title' : 'order-heading');
+    modal.setAttribute('aria-describedby', step === 'confirm' ? 'workshop-test' : 'order-notice');
     workshop.hidden = !done || step === 'pass';
     find('.order-reset').hidden = !done;
     for (const name of ['invite', 'confirm', 'added']) {
@@ -24,7 +32,7 @@
     if (!moveFocus) return;
     const focus = workshop.hidden ? receipt.querySelector('[download]') : find('#workshop-title');
     focus.focus({ preventScroll: true });
-    if (workshop.hidden) modal.scrollTop = 0;
+    if (workshop.hidden || step === 'confirm') modal.scrollTop = 0;
     else workshop.scrollIntoView({ block: 'nearest' });
   }
 
@@ -58,6 +66,7 @@
     }
   }
   function updateButtons() {
+    updateInvitation();
     for (const trigger of triggers) {
       const label = trigger.querySelector('[data-label]') || trigger;
       if (!label.dataset.initial) label.dataset.initial = label.innerHTML;
@@ -106,6 +115,13 @@
       render();
     });
   }
+  if (workshopReturn) {
+    workshopReturn.querySelector('button').addEventListener('click', () => {
+      if (!done || choice !== 'invite') return;
+      render();
+      showOffer('confirm');
+    });
+  }
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const first = find('#order-first').value.trim();
@@ -117,7 +133,7 @@
   find('.order-close').addEventListener('click', () => modal.close());
   find('.order-read').addEventListener('click', () => modal.close());
   receipt.querySelector('[download]').addEventListener('click', () => {
-    find('#order-saved').textContent = 'If your browser opens the PDF, use Share or Save to keep a copy.';
+    find('#order-saved').textContent = 'Save a copy before you type in the PDF. Your answers stay separate from the online Map.';
   });
   modal.addEventListener('click', (event) => {
     if (event.target === modal) modal.close();

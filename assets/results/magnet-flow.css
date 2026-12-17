@@ -295,7 +295,7 @@
   }
 }
 
-/* Only these three text-free stills face away from the alternating layout.
+/* The two stills and their gradients face into the alternating layout.
    Keep the letter film, the phone and all compact crops intact. */
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
   #flow :is(#strength, #practice) {
@@ -306,13 +306,27 @@
     --text-side: auto;
     --text-edge: 0;
   }
-  #flow :is(#strength, #pattern, #possibility) > .chapter-backdrop img,
+  #flow :is(#strength, #possibility) > .chapter-backdrop img,
   #flow :is(#strength, #pattern, #possibility)::after {
     transform: scaleX(-1);
   }
 }
 
 #flow #pattern .section-title { max-width: 18ch; }
+#flow #pattern { --scene-focus: 30% center; }
+@media (min-width: 780px) and (max-width: 1024px), (min-width: 780px) and (pointer: coarse) {
+  #flow #pattern > .chapter-backdrop img { transform: scaleX(-1); }
+}
+@media (max-width: 779px) {
+  #flow #pattern > .chapter-backdrop img {
+    position: absolute;
+    transform: none;
+    object-position: 50% 20%;
+    height: min(105vw, 32rem);
+    mask-image: linear-gradient(#000 64%, transparent);
+  }
+  #flow #pattern.scene-chapter:has(> .chapter-backdrop) { --mobile-photo-room: clamp(10rem, 56vw, 17rem); }
+}
 #flow #practice .moments { margin-block: .3rem 1rem; }
 @media (max-width: 779px) {
   #flow :is(#strength,#pattern):has(> .chapter-backdrop) { --mobile-photo-room: clamp(8rem, 38vw, 14rem); }
@@ -464,7 +478,7 @@
     --text-edge: auto;
     --text-side: auto;
     --scene-width: 100%;
-    --book-height: min(82vw, 28rem);
+    --book-height: min(75vw, 27rem);
     --scene-shade: linear-gradient(transparent calc(var(--book-height) * .88), #200e1a var(--book-height));
     padding-block: calc(var(--book-height) + .7rem) 2rem;
   }
@@ -477,7 +491,7 @@
   #flow #next .section-title { max-width: 19ch; }
   #flow #next .section-heading { margin-bottom: .75rem; }
   #flow #next .section-inner { max-width: 34rem; }
-  #flow #next .page-strip { max-width: 19rem; }
+  #flow #next .page-strip { max-width: 18.5rem; }
   #flow #next .download-status { max-width: 26rem; }
   #flow .page-thumb span { font-size: clamp(.77rem, 3.25vw, .97rem); }
 }
@@ -547,4 +561,53 @@ html:has(#book-reader[open]) { overflow: hidden; }
 #page-image { display: block; width: 100%; height: auto; }
 @media (max-height: 525px) {
   .reader-bar { position: sticky; background: #2e1128; top: 0; bottom: 0; }
+}
+
+#flow #score-help, #flow #keep-answer {
+  font: 600 1rem/1.35 Figtree, sans-serif;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  padding: .45rem 0;
+  min-height: 44px;
+  background: none;
+  color: inherit;
+  border: 0;
+}
+#score-help span { display: inline-block; margin-left: .3rem; }
+#flow #keep-answer { color: #681c38; }
+#flow #emails .save-explanation { margin-top: 1rem; font-size: .95rem; color: #704653; }
+#flow #score-key {
+  box-sizing: border-box;
+  width: min(94vw, 34rem);
+  border: 0;
+  margin: auto;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  background: #fff9f0;
+  color: #321329;
+  max-height: 90dvh;
+  font: 400 clamp(1rem, 2.5vw, 1.12rem)/1.45 Figtree, sans-serif;
+  border-radius: .5rem;
+  overscroll-behavior: contain;
+}
+#score-key::backdrop { background: #170614d7; }
+html:has(#score-key[open]) { overflow: hidden; }
+#score-key form { float: right; }
+#score-key form button { height: 44px; width: 44px; color: inherit; background: none; border: none; font-size: 1.65rem; }
+#score-key h2 { margin: 0; font: 500 clamp(1.7rem, 5vw, 2.3rem)/1.14 Quicksand,sans-serif; letter-spacing: -.04em; }
+#score-key p { margin: .9rem 0; }
+#score-key .score-note { margin-bottom: 0; font-size: .92rem; }
+#score-key details { border-top: 1px solid #d6bdb5; }
+#score-key summary { display: flex; align-items: center; gap: .5rem; cursor: pointer; min-height: 54px; font-weight: 600; }
+#score-key summary::-webkit-details-marker { display: none; }
+#score-key summary strong { margin-left: auto; color: #792442; }
+#score-key summary::after { content: '+'; font-size: 1.35em; }
+#score-key details[open] summary::after { content: '−'; }
+#score-key .trait-icon { flex: 0 0 26px; color: #762341; }
+#score-key :is(button,summary):focus-visible { outline: 2px solid #792442; }
+#flow #next .section-body > .prose + .prose { margin-top: .45rem; }
+#flow #next .section-body > .prose:first-child strong { color: #ffe0be; font-weight: 600; }
+
+@media (max-width: 370px) {
+  #score-key .trait-icon { display: none; }
+  #score-key summary { font-size: .93rem; }
 }

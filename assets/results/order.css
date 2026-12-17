@@ -138,3 +138,19 @@ html:has(#order[open]) { overflow: hidden; }
   #order .workshop-cta { width: 100%; }
   #order .workshop-pass { margin-inline: auto; }
 }
+
+#order.reviewing-workshop :is(.order-body,.order-art,.order-reset) { display: none; }
+#order.reviewing-workshop .workshop-kicker { padding-right: 2.4rem; }
+#order.reviewing-workshop .order-layout { z-index: 2; }
+#order.reviewing-workshop .workshop-copy { max-width: min(100%, 32rem); }
+#order.reviewing-workshop #workshop::after {
+  background: linear-gradient(90deg, #230e22fa, #301529e8 64%, #22112255);
+}
+@media(max-width: 700px) {
+  #order.reviewing-workshop #workshop { padding-top: clamp(92px, 17dvh, 155px); }
+  #order.reviewing-workshop #workshop::after {
+    background: linear-gradient(180deg, #230e2205, #2b1228ee 23%, #260f23 53%);
+  }
+  #order.reviewing-workshop .workshop-photo { height: 47%; object-position: 80% 57%; }
+  #order.reviewing-workshop .workshop-kicker { padding: 0; }
+}
