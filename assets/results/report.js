@@ -194,7 +194,7 @@ export function renderReport(profile, siteRoot = '') {
   function renderInitialChapter(chapter) {
     const { id, scene, eyebrow, title, blocks, letterFilm } = chapter;
     const image = profile.chapterImages?.[scene];
-    let backdrop = chapterImage(scene, image, siteRoot, true);
+    let backdrop = chapter.backdrop || chapterImage(scene, image, siteRoot, true);
     if (letterFilm) {
       const base = siteRoot + 'assets/results/media/' + letterFilm;
       const fallback = siteRoot + 'assets/results/media/' + image.file;

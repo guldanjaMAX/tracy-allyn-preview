@@ -162,7 +162,7 @@ function chapter(c, i) {
         ${special}
         ${c.signoff ? `<blockquote>${c.signoff}</blockquote>${sign}` : ''}
         ${folds.map(([title, ...lines]) => `<details><summary>${title}</summary>${lines.map((l) => `<p>${l}</p>`).join('')}</details>`).join('')}
-        ${id === 'week' ? `<div class="actions">${orderButton('Get the PDF · $12')}<a href="#practice" class="under">Back to the practice ↑</a></div>` : ''}
+        ${id === 'week' ? `<div class="actions">${orderButton('Get my workbook · $12')}<a href="#practice" class="under">Back to the practice ↑</a></div>` : ''}
       </div>
       ${id === 'pattern' ? renderShape(profile) : ''}
     </div>
@@ -180,9 +180,9 @@ let html = `<!doctype html>
   <title>${map.cover.title} · Your Erotic Leadership Map | Tracy Allyn</title>
   <link rel="icon" href="${source}favicon/fireball.ico">
   <link rel="stylesheet" href="${source}identity-layouts/fonts.css">
-  <link rel="stylesheet" href="${source}results/map.css">
-  <link rel="stylesheet" href="${source}results/order.css">
-  <script src="${source}results/order.js" defer></script>
+  <link rel="stylesheet" href="${source}results/map.css?v=workbook-1">
+  <link rel="stylesheet" href="${source}results/order.css?v=desire-1">
+  <script src="${source}results/order.js?v=workbook-1" defer></script>
   <script src="${source}results/map.js" defer></script>
 </head>
 <body>
@@ -191,7 +191,7 @@ let html = `<!doctype html>
   <section id="cover" class="right plum" aria-labelledby="title">
     ${photo('story-lover', true)}
     <header class="bounds"><a class="logo" href="${back}" aria-label="Tracy Allyn, back to your result">${sign}</a>
-      <div>${chapterBtn}${orderButton('Get the <b>PDF · $12</b>')}</div>
+      <div>${chapterBtn}${orderButton('Get the <b>workbook · $12</b>')}</div>
     </header>
     <div class="bounds opening"><div class="copy">
       <p class="label">${star} Your Erotic Leadership Map</p>

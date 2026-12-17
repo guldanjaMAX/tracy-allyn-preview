@@ -1,4 +1,4 @@
-// Only a demo-complete flag survives navigation in the current tab.
+// Store only demo choices in this tab. No form contents or reflections leave the page.
 // The form uses method="dialog" and has no named fields or payment inputs.
 (() => {
   const modal = document.getElementById('order');
@@ -10,7 +10,43 @@
   const heading = find('h2');
   const triggers = document.querySelectorAll('[data-order]');
   const key = 'tracy.magnet-demo.complete';
+  const workshop = find('#workshop');
+  const offerKey = 'tracy.magnet-demo.workshop';
   let done = false;
+  let choice = 'invite';
+
+  function showOffer(step, moveFocus = true) {
+    workshop.hidden = !done || step === 'pass';
+    find('.order-reset').hidden = !done;
+    for (const name of ['invite', 'confirm', 'added']) {
+      find('#workshop-' + name).hidden = step !== name;
+    }
+    if (!moveFocus) return;
+    const focus = workshop.hidden ? receipt.querySelector('[download]') : find('#workshop-title');
+    focus.focus({ preventScroll: true });
+    if (workshop.hidden) modal.scrollTop = 0;
+    else workshop.scrollIntoView({ block: 'nearest' });
+  }
+
+  function chooseOffer(step) {
+    choice = step;
+    try {
+      if (step === 'invite') sessionStorage.removeItem(offerKey);
+      else sessionStorage.setItem(offerKey, step);
+    } catch {
+      // Session storage can be unavailable when reviewing the file offline.
+    }
+    showOffer(step, done);
+  }
+  find('#workshop-review').addEventListener('click', () => showOffer('confirm'));
+  for (const button of workshop.querySelectorAll('.workshop-pass')) {
+    button.addEventListener('click', () => chooseOffer('pass'));
+  }
+  find('#workshop-add').addEventListener('click', () => chooseOffer('added'));
+  find('#workshop-return').addEventListener('click', () => {
+    modal.scrollTop = 0;
+    receipt.querySelector('[download]').focus({ preventScroll: true });
+  });
 
   function remember(value) {
     done = value;
@@ -27,14 +63,16 @@
       if (!label.dataset.initial) label.dataset.initial = label.innerHTML;
       label.innerHTML = done
         ? trigger.closest('header')
-          ? '<b>My PDF</b>'
-          : 'Get my PDF'
+          ? '<b>Workbook</b>'
+          : 'Open my workbook'
         : label.dataset.initial;
     }
   }
   function restore() {
     try {
       done = sessionStorage.getItem(key) === '1';
+      const saved = sessionStorage.getItem(offerKey);
+      choice = done && ['added', 'pass'].includes(saved) ? saved : 'invite';
     } catch {
       /* In-memory only. */
     }
@@ -43,9 +81,10 @@
   function render(name = '') {
     form.hidden = done;
     receipt.hidden = !done;
+    showOffer(choice, false);
     find('.order-kicker').textContent = done ? 'Order confirmed' : 'Your order';
-    heading.textContent = done ? 'Your map is ready.' : 'The Magnet';
-    find('#order-thanks').textContent = name ? 'Thank you, ' + name + '.' : 'Your workbook is ready.';
+    heading.textContent = done ? 'Your workbook is ready.' : 'The Magnet workbook';
+    find('#order-thanks').textContent = name ? 'Thank you, ' + name + '.' : '';
     find('#order-notice').textContent = done
       ? 'Test order only. No payment was taken.'
       : 'Test order only. No charge or email.';
@@ -58,6 +97,7 @@
   function start() {
     form.reset();
     remember(false);
+    chooseOffer('invite');
     render();
   }
   for (const trigger of triggers) {

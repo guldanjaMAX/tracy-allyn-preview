@@ -213,7 +213,7 @@ dialog::backdrop { background: #1b061bd4; }
   header button, header .download, footer .bounds > * { font-size: .92rem; gap: .35em; }
   header .download { padding-left: 0; border: 0; }
   header .download span { font-size: 0; }
-  header .download b { font-size: .92rem; }
+  header .download b { font-size: .92rem; text-transform: capitalize; }
   h1 { font-size: clamp(3.1rem,13.8vw,5.4rem); }
   h2 { font-size: clamp(2.15rem,9.15vw,3.35rem); }
   p.lead { font-size: 1.14em; }
@@ -263,6 +263,10 @@ dialog::backdrop { background: #1b061bd4; }
   header div { gap: 10px; }
   header .download svg { display: none; }
   footer .bounds > * { font-size: .8rem; }
+}
+@media (max-width: 360px) {
+  header .sign { width: 25vw; }
+  header [data-popup="contents"] svg { display: none; }
 }
 @media print {
   :root { --gutter: 0; }

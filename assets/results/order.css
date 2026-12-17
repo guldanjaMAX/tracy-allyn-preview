@@ -68,7 +68,7 @@ html:has(#order[open]) { overflow: hidden; }
 #order #order-saved:empty { display: none; }
 #order .order-reset { width: 100%; text-decoration: underline; font-size: .91rem; font-weight: 500; margin-top: 16px; color: #643946; }
 #order .order-read:hover, #order .order-reset:hover { color: var(--clay); }
-#order:has(#order-receipt:not([hidden])) .order-layout { min-height: 490px; }
+#order:has(#order-receipt:not([hidden])) .order-book { width: min(68%, 191px); }
 @media (max-width: 700px) {
   #order { width: min(94vw, 460px); font-size: 16px; }
   #order .order-layout { display: block; }
@@ -90,3 +90,51 @@ html:has(#order[open]) { overflow: hidden; }
   #order .order-body { padding-block: 16px; }
 }
 @media print { #order, [data-order] { display: none !important; } }
+
+
+/* The invitation comes after both delivery options, inside the same receipt. */
+#order #workshop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(26px, 3.5vw, 44px) clamp(28px, 4vw, 48px);
+  background: #291326;
+  color: #fff8ee;
+}
+#order .workshop-photo, #order #workshop::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 75% 55%;
+  z-index: -2;
+}
+#order #workshop::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #290e26fa 0%, #291124ea 40%, #291124c9 62%, #30152e1f 100%);
+}
+#order .workshop-copy { max-width: 62%; }
+#order .workshop-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #ffdbb5; }
+#order #workshop-title { font: 500 clamp(1.8rem, 3.8vw, 2.5rem)/1.12 Quicksand, sans-serif; letter-spacing: -.045em; margin: .3em 0 .4em; color: inherit; outline: none; }
+#order #workshop p + p { margin-top: .7em; }
+#order .workshop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.4rem; margin-top: 1.15rem; }
+#order .workshop-cta { background: #f0c195; color: #32142c; min-height: 48px; padding: 10px 16px; border-radius: 5px; }
+#order .workshop-cta:hover { background: #ffdbb5; }
+#order .workshop-pass { text-decoration: underline; }
+#order #workshop button:focus-visible { outline-color: #fff8ee; }
+#order #workshop-return { margin-top: 1rem; }
+#order .order-reset { margin: 0; background: #fff9f1; }
+#order:has(#order-receipt:not([hidden])) .order-body { padding-block: 31px 22px; }
+#order:has(#order-receipt:not([hidden])) .order-kicker { margin-right: 30px; }
+@media (max-width: 700px) {
+  #order:has(#order-receipt:not([hidden])) .order-art { display: none; }
+  #order:has(#order-receipt:not([hidden])) .order-body { padding-block: 27px 16px; }
+  #order .workshop-copy { max-width: 100%; }
+  #order #workshop { padding: 26px clamp(16px,5.5vw,26px) 20px; }
+  #order #workshop::after { background: linear-gradient(110deg,#260c26f5,#30152ecf); }
+  #order .workshop-actions { gap: .3rem .95rem; }
+  #order .workshop-cta { width: 100%; }
+  #order .workshop-pass { margin-inline: auto; }
+}
