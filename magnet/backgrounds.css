@@ -1,0 +1,266 @@
+/* One notification, in the same coordinate system as the phone photograph. */
+@media (prefers-reduced-motion:no-preference) {
+  #practice .awaiting-message .phone-alert {opacity:0}
+  #practice .message-received .phone-alert {animation:receive .46s .32s cubic-bezier(.18,.82,.3,1) both}
+  @keyframes receive {
+    from {opacity:0; transform:translate(15px,131px)}
+    to {opacity:1; transform:translate(15px,145px)}
+  }
+}
+@media (min-width:780px) {
+  #flow #next:has(> .workbook-desk) {
+    --scene-shade:linear-gradient(90deg,#200e1afa 4%,#200e1af5 32%,#200e1add 43%,#210e1926 55%,transparent 65%);
+  }
+}
+#flow #next .workbook-desk :is(video,img[data-final]) {filter:brightness(.93)}
+
+/* At the smallest display sizes the angled lock screen is hard to read alone. */
+@media (max-width: 360px), (max-height: 450px) and (min-width: 780px) and (max-width: 1000px) {
+  #flow #practice .phone-transcript {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin-bottom: .55em;
+  }
+}
+@media (min-width: 1200px) and (max-height: 660px) {
+  #flow #practice:has(> .practice-photo) { padding-block: 2.1rem; }
+  #flow #practice .section-heading { margin-bottom: 1.25rem; }
+}
+
+/* Each tab owns the photo, notification and accessible transcript together. */
+#practice [data-phone] {display:none}
+#practice:has(#love:not([hidden])) [data-phone="love"],
+#practice:has(#close:not([hidden])) [data-phone="close"],
+#practice:has(#work:not([hidden])) [data-phone="work"] {display:inline}
+#flow #next .section-title {max-width:19ch}
+#flow #practice .section-title, #flow #pattern .section-title {text-wrap:balance;max-width:23ch}
+#flow #pattern:has(>.chapter-backdrop) {
+ --scene-base:#210f1b;
+ --scene-shade:linear-gradient(90deg,transparent 23%,#1e0d193d 34%,#1e0d198c 46%,#200e1be0 66%);
+ --text-side:auto;--text-edge:0;--scene-width:51%;
+}
+#flow #pattern:has(>.chapter-backdrop)::after {transform:none}
+#flow #pattern>.chapter-backdrop img {transform:none;object-position:11% 36%}
+#flow #pattern .section-title {font-size:clamp(2.05rem,3.5vw,3.6rem);line-height:1.09}
+#flow #pattern .section-heading {margin-bottom:1.35rem}
+#flow #practice .section-heading {margin-bottom:1.3rem}
+#flow #pattern .section-body {line-height:1.5}
+#flow #next .section-body>.prose:first-child {max-width:47ch}
+#book-reader #page-name {text-wrap:balance; font-size:clamp(.82rem,1.22vw,.97rem);padding-block:5px}
+#book-reader .reader-bar:last-child {min-height:52px}
+#book-reader .reader-page {max-height:calc(96dvh - 124px)}
+#book-reader {width:min(96vw,48rem,calc((100dvh - 144px)*.773))}
+#moments .scene h3 {margin:.28em 0 .5em;font-size:clamp(1.48rem,2.1vw,1.85rem)}
+#moments .scene .workbook-ref {display:block}
+main .chapter h2 {font-size:clamp(2.25rem,3.65vw,4rem);text-wrap:balance}
+#order #workshop-title {text-wrap:balance}
+#flow .art-picker {
+ position:absolute;left:clamp(1.25rem,6vw,7rem);top:1rem;z-index:1;
+ display:flex;gap:.15rem;align-items:center;padding:.22rem;
+ background:#210d1bee;border:1px solid #fff2e056;border-radius:2rem;
+}
+#flow .art-picker button {background:none; color:#fffaf4; border:0; min-height:44px; padding:0 1rem; border-radius:2rem; font:600 .91rem/1.05 Figtree,sans-serif}
+#flow .art-picker button[aria-pressed=true] {background:#f8d4b3;color:#30112b}
+#flow .art-picker button:focus-visible {outline:2px solid #ffdbaf;outline-offset:3px}
+@media(min-width:780px) {
+ #flow #practice:has(>.practice-photo) {--scene-shade:linear-gradient(90deg,#fff2dfed 2%,#fff2dfdf 44%,#fff2dfaa 53%,transparent 67%)}
+ #flow #practice:has(#work:not([hidden])) .phone-display,
+ #flow #practice:has(#close:not([hidden])) .phone-display {transform-origin:78% 40%}
+}
+@media(max-width:779px){
+ #flow #pattern:has(>.chapter-backdrop) {
+   --scene-width:100%; --mobile-photo-room:clamp(14rem,68vw,22rem);
+   --scene-shade:linear-gradient(transparent calc(var(--mobile-photo-room)*.66), #210f1bf5 calc(var(--mobile-photo-room) + .7rem),#210f1b calc(var(--mobile-photo-room) + 3rem));
+ }
+ #flow #pattern>.chapter-backdrop img {height:calc(var(--mobile-photo-room)*1.29);object-position:0% 40%;mask-image:none}
+ #flow #pattern .section-title, main .chapter h2 {font-size:clamp(1.92rem,7.7vw,2.8rem);line-height:1.09}
+ #flow #pattern .section-heading{margin-bottom:1rem}
+ #flow #pattern:has(.art-picker){padding-top:calc(var(--mobile-photo-room) + 2.35rem)}
+ #flow #pattern:has(.art-picker) .art-picker {top:calc(var(--mobile-photo-room) - 2.25rem);left:var(--page-edge)}
+ #flow .art-picker button {padding:0 clamp(.46rem,2.55vw,1rem);font-size:clamp(.8rem,3.45vw,.97rem)}
+ #flow #practice .section-title {font-size:clamp(1.75rem,7.15vw,2.35rem);text-wrap:balance}
+ #flow #practice .section-heading{margin-bottom:.85rem}
+ #flow #practice:has(#love[hidden]) .phone-scene {top:max(-10vw,-50px)}
+ #flow #next .section-title {max-width:20ch}
+}
+@media(min-width:780px) and (max-width:1024px){
+ #flow #practice:has(>.practice-photo) {--scene-width:48%}
+ #flow #practice .moments [role=group] {justify-content:space-between;gap:.3rem;font-size:clamp(.92rem,1.9vw,1.07rem)}
+ #flow #practice:has(>.practice-photo) .phone-scene {height:min(100svh,66vw)}
+ #flow #practice .phone-transcript {position:static;display:block;height:auto;width:auto;white-space:normal;clip-path:none;margin-bottom:.55rem}
+ #flow #pattern>.chapter-backdrop img {object-position:14% 45%}
+}
+@media(max-width:370px){#book-reader #page-name{font-size:.78rem}#book-reader .reader-bar{gap:.15rem}}
+
+/* Give the shorter scenes enough height to keep the subject in frame. */
+@media (min-width: 780px) {
+  #flow :is(#strength, #pattern, #possibility) {
+    min-height: clamp(26rem, 39vw, 43rem);
+  }
+}
+#flow :is(#strength, #pattern, #possibility) .section-heading {margin-bottom:1.25rem}
+#flow :is(#strength, #pattern, #possibility) .prose {max-width:43ch}
+#flow #practice .stories {display:block}
+#flow #practice .stories strong {
+  display:block;
+  font-weight:650;
+  text-wrap:pretty;
+}
+#flow #practice .stories :is(#love, #work) strong {margin-top:.5rem}
+#flow #practice .stories + .exercise {margin-top:0}
+#flow #practice .start {margin-top:1rem;padding-top:.65rem}
+#flow #possibility .study:first-child {margin-top:0}
+
+/* Keep the same type and spacing through the whole letter. */
+#flow #introduction .section-body {
+  --paragraph-gap: 1em;
+  line-height: 1.62;
+}
+#flow #introduction .section-heading {margin-bottom: 1.5rem}
+#introduction #letter-more {scroll-margin-bottom: 9rem}
+#introduction .section-body {scroll-margin-block: 1.5rem}
+#flow #introduction .section-body > .prose + .prose,
+#flow #introduction #letter-more,
+#flow #introduction #letter-more > .prose + .prose {
+  margin-top: var(--paragraph-gap);
+}
+#flow #introduction .letter-signature {margin-top: 1em}
+#flow #introduction #letter-more:not([hidden]) + .letter-signature {margin-top: .25em}
+#introduction .letter-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 1.25rem;
+  padding: .7rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  color: inherit;
+  font: 650 1.05rem/1.4 var(--reading);
+  overflow-anchor: none;
+  scroll-margin: 1.5rem;
+}
+#introduction .letter-toggle::after {
+  content: '+';
+  font: 400 1.45rem/1 var(--reading);
+}
+#introduction .letter-toggle[aria-expanded=true]::after {content:'−'}
+@media (min-width: 780px) {
+  #flow #introduction .letter-film-frame {
+    --letter-fade: linear-gradient(90deg, #000 59%, #000c 69%, #0002 82%, transparent 88%);
+  }
+}
+
+/* Keep help optional and the next days inside the practice. */
+#practice .practice-help {
+  display:flex;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  column-gap:1.5rem;
+}
+#practice .practice-help:has(details[open]) {display:block}
+#practice .wordhelp summary, #practice #show-evidence {
+  padding:.4rem 0;
+  margin:0;
+  font:500 1rem/1.45 var(--reading);
+  text-underline-offset:3px;
+  text-decoration:underline;
+  color:#5c263a;
+  min-height:44px;
+  background:none;
+}
+#practice .wordhelp summary {line-height:2rem}
+#practice #show-evidence {display:inline-flex;align-items:center;gap:.4rem}
+#practice .wordhelp p {margin:.4rem 0;text-wrap:pretty}
+#flow #ritual .start {padding-top:.4rem}
+#flow #ritual #follow {font:650 1rem/1.4 var(--reading)}
+@media (max-width:440px) {
+  #practice .practice-help {column-gap:1rem}
+  #practice .wordhelp summary, #practice #show-evidence {font-size:.92rem}
+}
+@media (max-width:370px) {
+  #practice .practice-help {column-gap:.85rem}
+  #practice #show-evidence svg {display:none}
+}
+#flow #evidence {
+  box-sizing:border-box;
+  width:min(92vw,33rem);
+  max-height:90dvh;
+  margin:auto;
+  padding:clamp(1.3rem,4vw,2.1rem);
+  background:#fff9f0;
+  color:#321329;
+  border:none;
+  border-radius:.5rem;
+  font:400 1.075rem/1.5 Figtree,sans-serif;
+  overscroll-behavior:contain;
+}
+html:has(#evidence[open]) {overflow:hidden}
+#evidence::backdrop {background:#190818d9}
+#evidence form {float:right;margin:-.75rem -.75rem 0 .25rem}
+#evidence form button {
+  background:none; color:inherit; border:0;
+  font:400 1.6rem/1 Figtree,sans-serif; width:44px; height:44px;
+}
+#evidence h2 {font:700 .8rem/1.5 Figtree,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#782d42;margin:0}
+#evidence h3 {margin:1.2rem 0 .8rem;font:550 clamp(1.6rem,5vw,2rem)/1.12 Quicksand,sans-serif;letter-spacing:-.04em;text-wrap:balance}
+#evidence p {margin:0;text-wrap:pretty}
+#evidence a,#possibility .detail-body a {
+  display:inline-flex;align-items:center;
+  min-height:44px;margin-top:.6rem;
+  color:#742443;font-size:.96rem;font-weight:650;text-underline-offset:3px;
+}
+#evidence :focus-visible {outline:2px solid #742443}
+.rating-pair {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0}
+.rating-pair div {display:flex; flex-direction:column-reverse;justify-content:flex-end;gap:.4rem;border-block-start:1px solid #c6aaa1;padding-block-start:.8rem}
+.rating-pair dt {font-size:.97rem;line-height:1.32;text-wrap:pretty}
+.rating-pair dd {margin:0;font:600 2rem/1 Quicksand,sans-serif;color:#752644}
+.rating-pair dd span {font-size:1rem}
+
+/* The finger is on the left, with room for copy to the right. */
+#flow #possibility > .chapter-backdrop img {transform:none;object-position:12% 48%}
+#flow #possibility::after {transform:none}
+#flow #possibility .section-title {text-wrap:balance}
+#flow #possibility .touch-choices {
+  display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem;
+}
+.touch-choices button {
+  background:#1b111530;
+  border:1px solid #fff1de88;
+  border-radius:2rem;
+  color:#fff8ed;
+  font:600 1rem/1.25 var(--reading);
+  padding:.5rem 1.05rem;
+  min-height:44px;
+}
+.touch-choices button[aria-pressed=true] {color:#38172c;background:#ffdfbf;border-color:#ffdfbf}
+.touch-choices button:hover {border-color:#fff8ed}
+#flow #possibility .touch-words:empty {display:none}
+#flow #possibility .touch-words {color:#ffdfbf;font-weight:600;max-width:37ch;text-wrap:pretty}
+#flow #possibility .chapter-detail {max-width:30rem}
+#flow #possibility .detail-body a {color:#ffdfbf}
+@media(min-width:780px) {
+  #flow #possibility:has(>.chapter-backdrop) {
+    --text-side:auto;--text-edge:0;--scene-width:51%;
+    --scene-shade:linear-gradient(90deg, transparent 24%,#140f1166 40%,#1e111eda 68%);
+  }
+}
+@media(max-width:1024px) {
+  #flow #possibility .touch-choices {display:grid;grid-template-columns:1fr 1fr;max-width:23rem}
+  .touch-choices button {padding:.5rem .35rem;font-size:.95rem}
+}
+@media(max-width:779px) {
+  #flow #possibility:has(>.chapter-backdrop) {
+    --mobile-photo-room:clamp(12.5rem,59vw,21rem);
+    --scene-base:#1e121b;
+    --scene-shade:linear-gradient(transparent calc(var(--mobile-photo-room)*.7), #1e121bf2 calc(var(--mobile-photo-room) + 1rem), #1e121b calc(var(--mobile-photo-room) + 4rem));
+  }
+  #flow #possibility > .chapter-backdrop img {position:absolute;height:calc(var(--mobile-photo-room)*1.34);object-position:0% 50%}
+}

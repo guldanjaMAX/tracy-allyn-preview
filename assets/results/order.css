@@ -154,3 +154,42 @@ html:has(#order[open]) { overflow: hidden; }
   #order.reviewing-workshop .workshop-photo { height: 47%; object-position: 80% 57%; }
   #order.reviewing-workshop .workshop-kicker { padding: 0; }
 }
+
+/* The workshop is optional and only appears after the workbook order. */
+#order .workshop-photo { overflow: hidden; }
+#order .workshop-photo :is(img,video) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 61% 52%;
+}
+#order .workshop-photo video { opacity: 0; }
+#order .workshop-photo.film-visible video { opacity: 1; }
+#order .workshop-photo.film-visible img { opacity: 0; }
+@media (min-width: 701px) {
+  #order .workshop-photo { left: auto; width: 68%; }
+  #order #workshop::after, #order.reviewing-workshop #workshop::after {
+    background: linear-gradient(90deg,#291326 32%,#291326ee 43%,#291326ac 54%,transparent 71%);
+  }
+  #order .workshop-copy, #order.reviewing-workshop .workshop-copy { max-width: 54%; }
+  #order #workshop-title { font-size: clamp(1.8rem, 3.35vw, 2.25rem); }
+  #order .workshop-actions { gap: .4rem 1rem; }
+}
+@media (max-width: 700px) {
+  #order #workshop, #order.reviewing-workshop #workshop {
+    --picture: clamp(132px, 40vw, 206px);
+    padding-top: var(--picture);
+  }
+  #order .workshop-photo, #order.reviewing-workshop .workshop-photo {
+    height: calc(var(--picture) + 1.5rem);
+  }
+  #order #workshop::after, #order.reviewing-workshop #workshop::after {
+    background: linear-gradient(transparent 0,transparent calc(var(--picture) * .56),#291326 var(--picture));
+  }
+  #order .workshop-photo :is(img,video) { object-position: 60% 61%; }
+  #order #workshop-title { font-size: 1.68rem; }
+  #order .workshop-kicker { font-size: .73rem; }
+  #order .workshop-actions { margin-top: .8rem; }
+}
