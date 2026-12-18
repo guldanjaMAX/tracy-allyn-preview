@@ -7,11 +7,27 @@ const input = $('#sentence'),
 window.addEventListener('pageshow', (event) => {
   if (!event.persisted) input.value = '';
 });
+// Defer the other situations until the exercise is near, or a tab is selected.
+function loadPhonePhoto(photo) {
+  if (!photo?.dataset.src) return;
+  photo.setAttribute('href', photo.dataset.src);
+  photo.removeAttribute('data-src');
+}
+if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
+  const nearby = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearby.disconnect();
+    $$('[data-phone] image[data-src]').forEach(loadPhonePhoto);
+  }, { rootMargin: '400px' });
+  nearby.observe($('#practice'));
+}
+
 let selected = '';
 function showMoment(b) {
   if (selected === b.dataset.example) return;
   if (selected) drafts.set(selected, input.value);
   selected = b.dataset.example;
+  loadPhonePhoto($(`[data-phone="${selected}"] image`));
   for (const q of $$('[data-example]')) {
     q.setAttribute('aria-pressed', String(b === q));
     $('#' + q.dataset.example).hidden = b !== q;
@@ -65,7 +81,7 @@ $('#keep-answer').onclick = () => {
   if (sentence) saveText('My-sentence.txt', [sentence]);
 };
 
-// Reuse the thumbnail source so the large view also works offline.
+// Fetch full-resolution pages only when the reader opens them.
 const preview = $('#book-reader');
 const samplePages = $$('.page-thumb');
 const sampleImage = $('#page-image');
@@ -82,7 +98,8 @@ function showPage(index) {
   currentPage = (index + samplePages.length) % samplePages.length;
   const button = samplePages[currentPage];
   const { page, title, question } = button.dataset;
-  sampleImage.src = button.querySelector('img').src;
+  const thumb = button.querySelector('img');
+  sampleImage.src = thumb.dataset.full || thumb.src;
   sampleImage.alt = title + '. Workbook prompt: ' + question;
   $('#page-name').textContent = 'Page ' + page + ' · ' + title;
   setReadingMode(sampleImage.hidden);
