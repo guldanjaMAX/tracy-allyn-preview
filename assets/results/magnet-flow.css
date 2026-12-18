@@ -456,14 +456,15 @@
 #flow #next .chapter-action { padding: .95rem 1.7rem; font-size: 1.12rem; margin-top: 1.1rem; }
 #peek-label { font-weight: 650; font-size: .98rem; color: #ffdbb7; }
 .page-strip {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(.82rem,1.45vw,1.4rem);
   max-width: 25rem;
   margin-top: .65rem;
 }
 #flow .page-thumb {
   display: grid;
-  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   background: transparent;
   border: 0;
@@ -511,24 +512,32 @@
     --text-edge: auto;
     --text-side: auto;
     --scene-width: 100%;
-    --book-height: min(75vw, 27rem);
+    --book-height: 56.25vw;
     --scene-shade: linear-gradient(transparent calc(var(--book-height) * .88), #200e1a var(--book-height));
     padding-block: calc(var(--book-height) + .7rem) 2rem;
   }
   #flow #next > .workbook-desk :is(img,video) {
     position: absolute;
     height: var(--book-height);
-    object-position: 96% 50%;
+    object-position: center;
   }
-  #flow #next .chapter-action { width: min(100%, 25rem); }
-  #flow #next .section-title { max-width: 19ch; }
+  #flow #next .section-inner { max-width: 28rem; }
+  #flow #next .section-title { font-size: clamp(2rem, 8.1vw, 2.7rem); }
   #flow #next .section-heading { margin-bottom: .75rem; }
-  #flow #next .section-inner { max-width: 34rem; }
-  #flow #next .page-strip { max-width: 18.5rem; }
-  #flow #next .download-status { max-width: 26rem; }
-  #flow .page-thumb span { font-size: clamp(.77rem, 3.25vw, .97rem); }
+  #flow #next .page-strip {
+    max-width: none;
+    gap: clamp(.65rem, 3.5vw, 1.1rem);
+    margin-top: .8rem;
+  }
+  #flow .page-thumb span {
+    justify-content: center;
+    margin-top: .6rem;
+    font-size: clamp(.82rem, 3.6vw, 1rem);
+  }
+  #flow #next .chapter-action { width: 100%; }
+  #flow #next .download-status { max-width: none; text-align: center; }
 }
-@media (max-width: 365px) {
+@media (max-width: 365px), (min-width: 780px) and (max-width: 920px) {
   .page-strip { gap: .63rem; }
   .page-strip svg { display: none; }
 }
